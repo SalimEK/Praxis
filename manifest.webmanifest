@@ -4,8 +4,8 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#dceaff",
-  "theme_color": "#dceaff",
+  "background_color": "#c9dfff",
+  "theme_color": "#c9dfff",
   "description": "Your life, in every tense.",
   "icons": [
     {

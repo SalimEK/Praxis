@@ -3440,26 +3440,12 @@ function settingsAct(a){
   if(a==='export')exportBackup();else if(a==='confirm-copy')confirmBackupCopy();else if(a==='prior-backup')recoveryDownload(true);else if(a==='raw-recovery')recoveryDownload(false);}
 
 var homeListWasScrollable=new WeakMap();
-// Fit the real Home content to the currently visible phone viewport.
-function homeExtraGap(visibleBottom,notesBottom,safeBottom){
-  return Math.max(0,Math.min(22,Math.floor((visibleBottom-notesBottom-safeBottom-6)/4)));
-}
+// iOS can expose navigator.standalone even when display-mode media detection disagrees.
 function fitHomeGutters(){
-  var root=document.documentElement,app=document.getElementById('app');
-  if(!root?.classList||!app?.style||typeof window.getComputedStyle!=='function')return;
+  var root=document.documentElement;
+  if(!root?.classList)return;
   var installed=navigator.standalone===true||window.matchMedia?.('(display-mode: standalone)').matches;
   root.classList.toggle('praxis-home-installed',!!installed&&view==='home');
-  if(view!=='home'||app.classList.contains('wide-view')||window.innerWidth>600){app.style.removeProperty('--home-extra-gap');return}
-  var notes=app.querySelector('.notes-card');
-  if(!notes)return;
-  // Clear the previous calculation before reading the unexpanded card edge.
-  app.style.setProperty('--home-extra-gap','0px');
-  var viewport=window.visualViewport,scrollY=window.scrollY||0;
-  if(viewport&&viewport.scale>1.05)return;
-  var visibleBottom=Math.min(window.innerHeight,viewport?.height||window.innerHeight)+(viewport?.offsetTop||0);
-  var notesBottom=notes.getBoundingClientRect().bottom+scrollY;
-  var safeBottom=parseFloat(window.getComputedStyle(root).paddingBottom)||0;
-  app.style.setProperty('--home-extra-gap',homeExtraGap(visibleBottom,notesBottom,safeBottom)+'px');
 }
 function refreshHomeOverflow(){
   document.querySelectorAll('.fit .list, .fit .home-tail').forEach(function(l){
@@ -3601,7 +3587,7 @@ function render(){
   fitHomeGutters();
   if(view==='home')refreshHomeOverflow();
   else document.querySelectorAll('.list, .home-tail').forEach(upd);
-  document.querySelector?.('meta[name=theme-color]')?.setAttribute?.('content',view==='Becoming'||settingsReturnBecoming&&['Settings','Custom lists'].includes(view)?'#fbf6ed':'#dceaff');
+  document.querySelector?.('meta[name=theme-color]')?.setAttribute?.('content',view==='Becoming'||settingsReturnBecoming&&['Settings','Custom lists'].includes(view)?'#fbf6ed':view==='home'?'#c9dfff':'#dceaff');
   document.title=view==='home'?'Praxis':'Praxis · '+(listEditorOpen?listEditorTitle(view):sectionTitle(view))}
 function renderAtTop(){
   var currentView=view,currentStep=wst,active=document.activeElement;
