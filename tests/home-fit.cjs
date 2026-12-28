@@ -8,6 +8,6 @@ c.fitHomeGutters();assert(c.installed);
 c.view='Settings';c.fitHomeGutters();assert(!c.installed);
 c.view='home';c.navigator.standalone=false;c.window.matchMedia=()=>({matches:true});c.fitHomeGutters();assert(c.installed);
 assert(!source.includes('--home-extra-gap'));assert(css.includes('--home-wide-gap:var(--home-vertical-gutter)'));assert(css.includes('column-gap:var(--home-gutter);row-gap:var(--home-vertical-gutter)'));assert(css.includes('margin-top:var(--home-gutter);margin-bottom:var(--home-vertical-gutter)'));
-assert(css.includes('display:block;top:calc(100% + var(--home-vertical-gutter) / 2 - 1px)'));assert(css.includes('--praxis-top-clearance:calc(var(--praxis-safe-top) + 18px)'));
+assert(css.includes('display:block;top:calc(100% + var(--home-vertical-gutter) / 2);inset-inline:7px'));assert(css.includes('top:calc(0px - var(--home-vertical-gutter) / 2 - 3px);inset-inline:7px'));assert(css.includes('background-size:1px calc((100% - var(--home-vertical-gutter)) / 2 - 16px)'));assert(css.includes('--praxis-top-clearance:calc(var(--praxis-safe-top) + 18px)'));
 assert.equal(JSON.parse(read('manifest.webmanifest')).theme_color,'#c9dfff');assert(read('index.html').includes('name="theme-color" content="#c9dfff"'));
 console.log('PASS fixed 12px vertical mobile Home gutters, restored calendar separator, installed detection, and one matching header/status colour.');
