@@ -1940,3 +1940,11 @@ h1{background:linear-gradient(90deg,#2F6FE4,#7C5CE0);-webkit-background-clip:tex
 #app.becoming-settings-context .praxis-update-notice{background:#fff5dc;border-color:#c99b51;border-left-color:#821735}
 #app.becoming-settings-context .praxis-update-copy,#app.becoming-settings-context .praxis-update-copy span{color:#725342}
 #app.becoming-settings-context .praxis-update-notice button{color:#741029;background:#fff5dc;border-color:#c99b51}
+
+/* Redistribute the space reclaimed from the retired Becoming card, without
+   shrinking or enlarging original Home cards; shorter displays retain their original gaps. */
+@media (display-mode:standalone) and (pointer:coarse) and (max-width:600px) and (min-height:871px) {
+  #app.fit:not(.wide-view) { --home-extra-gap:clamp(0px,calc((100dvh - 870px) / 5),12px); --home-wide-gap:calc(7px + var(--home-extra-gap)); }
+  #app.fit:not(.wide-view) > .dp {margin-bottom:calc(6px + var(--home-extra-gap))}
+  #app.fit:not(.wide-view) > .grid {row-gap:calc(8px + var(--home-extra-gap))}
+}
