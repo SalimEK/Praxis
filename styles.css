@@ -1941,14 +1941,14 @@ h1{background:linear-gradient(90deg,#2F6FE4,#7C5CE0);-webkit-background-clip:tex
 #app.becoming-settings-context .praxis-update-copy,#app.becoming-settings-context .praxis-update-copy span{color:#725342}
 #app.becoming-settings-context .praxis-update-notice button{color:#741029;background:#fff5dc;border-color:#c99b51}
 
-/* One gutter for every horizontal and vertical gap on mobile Home.
+/* Slightly wider vertical gutters than horizontal on mobile Home.
    Preserve fixed card dimensions and original separators. */
 @media(max-width:600px) {
-  #app.fit:not(.wide-view) {--home-gutter:10px;--home-wide-gap:var(--home-gutter)}
-  #app.fit:not(.wide-view) > .dp {margin-top:var(--home-gutter);margin-bottom:var(--home-gutter)}
-  #app.fit:not(.wide-view) > .grid {gap:var(--home-gutter)}
-  #app.fit:not(.wide-view) > .dp::after {display:block;top:calc(100% + var(--home-gutter) / 2 - 1px)}
-  #app.fit:not(.wide-view) > .notes-card::after {top:calc(0px - var(--home-gutter) / 2 - 1px)}
+  #app.fit:not(.wide-view) {--home-gutter:10px;--home-vertical-gutter:12px;--home-wide-gap:var(--home-vertical-gutter)}
+  #app.fit:not(.wide-view) > .dp {margin-top:var(--home-gutter);margin-bottom:var(--home-vertical-gutter)}
+  #app.fit:not(.wide-view) > .grid {column-gap:var(--home-gutter);row-gap:var(--home-vertical-gutter)}
+  #app.fit:not(.wide-view) > .dp::after {display:block;top:calc(100% + var(--home-vertical-gutter) / 2 - 1px)}
+  #app.fit:not(.wide-view) > .notes-card::after {top:calc(0px - var(--home-vertical-gutter) / 2 - 1px)}
 }
 @media(max-width:600px) and (max-height:900px) {
   #app.fit:not(.wide-view) {--home-gutter:8px}
