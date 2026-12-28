@@ -1941,10 +1941,38 @@ h1{background:linear-gradient(90deg,#2F6FE4,#7C5CE0);-webkit-background-clip:tex
 #app.becoming-settings-context .praxis-update-copy,#app.becoming-settings-context .praxis-update-copy span{color:#725342}
 #app.becoming-settings-context .praxis-update-notice button{color:#741029;background:#fff5dc;border-color:#c99b51}
 
-/* Redistribute the space reclaimed from the retired Becoming card, without
-   shrinking or enlarging original Home cards; shorter displays retain their original gaps. */
-@media (display-mode:standalone) and (pointer:coarse) and (max-width:600px) and (min-height:871px) {
-  #app.fit:not(.wide-view) { --home-extra-gap:clamp(0px,calc((100dvh - 870px) / 5),12px); --home-wide-gap:calc(7px + var(--home-extra-gap)); }
-  #app.fit:not(.wide-view) > .dp {margin-bottom:calc(6px + var(--home-extra-gap))}
-  #app.fit:not(.wide-view) > .grid {row-gap:calc(8px + var(--home-extra-gap))}
+/* Measure real visible space rather than inferring it from a viewport breakpoint.
+   Only the four vertical gutters consume spare space; cards and horizontal gaps stay unchanged. */
+@media(max-width:600px) {
+  #app.fit:not(.wide-view) {
+    --home-base-wide-gap:14px;
+    --home-base-date-gap:9px;
+    --home-base-grid-gap:10px;
+    --home-wide-gap:calc(var(--home-base-wide-gap) + var(--home-extra-gap,0px));
+  }
+  #app.fit:not(.wide-view) > .dp {margin-bottom:calc(var(--home-base-date-gap) + var(--home-extra-gap,0px))}
+  #app.fit:not(.wide-view) > .grid {row-gap:calc(var(--home-base-grid-gap) + var(--home-extra-gap,0px))}
+}
+@media(max-width:600px) and (max-height:900px) {
+  #app.fit:not(.wide-view) {--home-base-wide-gap:9px;--home-base-grid-gap:8px}
+}
+/* iOS may expose navigator.standalone even when the display-mode/pointer
+   media query disagrees. JS sets this class from either signal. */
+@media(max-width:600px) {
+  :root.praxis-home-installed:has(#app.fit) {
+    --praxis-safe-top:env(safe-area-inset-top,0px);
+    --praxis-safe-bottom:env(safe-area-inset-bottom,0px);
+    --praxis-top-clearance:calc(var(--praxis-safe-top) + 10px);
+    padding-top:var(--praxis-top-clearance);
+    padding-bottom:var(--praxis-safe-bottom);
+    scroll-padding-top:var(--praxis-top-clearance);
+    background:#EEF3F9 linear-gradient(180deg,#c9dfff 0px,#c9dfff calc(var(--praxis-top-clearance) + 36px),#e6f0fe 40%,#eef3f9 100%) no-repeat;
+  }
+  :root.praxis-home-installed:has(#app.fit) body {min-height:calc(100dvh - var(--praxis-top-clearance) - var(--praxis-safe-bottom))}
+  :root.praxis-home-installed #app.fit:not(.wide-view) {padding-top:4px;padding-bottom:3px;--home-base-wide-gap:7px;--home-base-date-gap:6px;--home-base-grid-gap:8px}
+  :root.praxis-home-installed #app.fit > .dp {margin-top:4px}
+  :root.praxis-home-installed #app.fit > .groceries-card{min-height:0;padding-block:5px}
+  :root.praxis-home-installed #app.fit > .groceries-card .chips{min-height:57px;height:57px;max-height:57px;gap:4px;margin-top:3px}
+  :root.praxis-home-installed #app.fit > .notes-card{min-height:0;padding-block:5px;margin-bottom:2px}
+  :root.praxis-home-installed #app.fit > .wide-card .wide-ft{height:12px;min-height:12px}
 }

@@ -1,0 +1,11 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),source=fs.readFileSync(require('node:path').join(__dirname,'..','app.js'),'utf8');
+const script=source.slice(source.indexOf('function homeExtraGap('),source.indexOf('function refreshHomeOverflow()'));
+const c={view:'home',navigator:{standalone:true},window:{innerWidth:430,innerHeight:932,scrollY:0,visualViewport:{height:932,offsetTop:0,scale:1},getComputedStyle:()=>({paddingBottom:'34px'})},document:{documentElement:{classList:{toggle:(k,v)=>c.installed=v}},getElementById:()=>c.app},app:{style:{setProperty:(k,v)=>c.gap=v,removeProperty:()=>c.gap=null},classList:{contains:()=>false},querySelector:()=>({getBoundingClientRect:()=>({bottom:820})})}};
+vm.createContext(c);vm.runInContext(script,c);
+assert.equal(c.homeExtraGap(932,820,34),18);assert.equal(c.homeExtraGap(900,868,34),0);assert.equal(c.homeExtraGap(1300,800,34),22);
+c.fitHomeGutters();assert(c.installed);assert.equal(c.gap,'18px');
+c.window.visualViewport.height=850;c.fitHomeGutters();assert.equal(c.gap,'0px');
+c.window.innerWidth=1000;c.fitHomeGutters();assert.equal(c.gap,null);
+c.window.innerWidth=430;c.view='Settings';c.fitHomeGutters();assert(!c.installed);assert.equal(c.gap,null);
+console.log('PASS measured Home spare-space distribution: large/short phone, installed fallback, desktop and secondary screen; no data effects.');

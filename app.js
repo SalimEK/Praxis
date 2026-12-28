@@ -3440,6 +3440,27 @@ function settingsAct(a){
   if(a==='export')exportBackup();else if(a==='confirm-copy')confirmBackupCopy();else if(a==='prior-backup')recoveryDownload(true);else if(a==='raw-recovery')recoveryDownload(false);}
 
 var homeListWasScrollable=new WeakMap();
+// Fit the real Home content to the currently visible phone viewport.
+function homeExtraGap(visibleBottom,notesBottom,safeBottom){
+  return Math.max(0,Math.min(22,Math.floor((visibleBottom-notesBottom-safeBottom-6)/4)));
+}
+function fitHomeGutters(){
+  var root=document.documentElement,app=document.getElementById('app');
+  if(!root?.classList||!app?.style||typeof window.getComputedStyle!=='function')return;
+  var installed=navigator.standalone===true||window.matchMedia?.('(display-mode: standalone)').matches;
+  root.classList.toggle('praxis-home-installed',!!installed&&view==='home');
+  if(view!=='home'||app.classList.contains('wide-view')||window.innerWidth>600){app.style.removeProperty('--home-extra-gap');return}
+  var notes=app.querySelector('.notes-card');
+  if(!notes)return;
+  // Clear the previous calculation before reading the unexpanded card edge.
+  app.style.setProperty('--home-extra-gap','0px');
+  var viewport=window.visualViewport,scrollY=window.scrollY||0;
+  if(viewport&&viewport.scale>1.05)return;
+  var visibleBottom=Math.min(window.innerHeight,viewport?.height||window.innerHeight)+(viewport?.offsetTop||0);
+  var notesBottom=notes.getBoundingClientRect().bottom+scrollY;
+  var safeBottom=parseFloat(window.getComputedStyle(root).paddingBottom)||0;
+  app.style.setProperty('--home-extra-gap',homeExtraGap(visibleBottom,notesBottom,safeBottom)+'px');
+}
 function refreshHomeOverflow(){
   document.querySelectorAll('.fit .list, .fit .home-tail').forEach(function(l){
     var over=l.scrollHeight>l.clientHeight+2;
@@ -3577,6 +3598,7 @@ function render(){
   installTimeClearControls(a);
   if(window.PraxisUpdates?.refresh)window.PraxisUpdates.refresh();
   fitWideScreen();
+  fitHomeGutters();
   if(view==='home')refreshHomeOverflow();
   else document.querySelectorAll('.list, .home-tail').forEach(upd);
   document.querySelector?.('meta[name=theme-color]')?.setAttribute?.('content',view==='Becoming'||settingsReturnBecoming&&['Settings','Custom lists'].includes(view)?'#fbf6ed':'#dceaff');
@@ -3596,9 +3618,15 @@ if(typeof window.addEventListener==='function')window.addEventListener('resize',
   if(view!=='home'||homeResizeFrame)return;
   homeResizeFrame=window.requestAnimationFrame(function(){
     homeResizeFrame=0;
-    if(view==='home')refreshHomeOverflow();
+    if(view==='home'){fitHomeGutters();refreshHomeOverflow();}
   });
 });
+if(window.visualViewport?.addEventListener)window.visualViewport.addEventListener('resize',function(){
+  if(view==='home'&&!homeResizeFrame&&typeof window.requestAnimationFrame==='function'){
+    homeResizeFrame=window.requestAnimationFrame(function(){homeResizeFrame=0;fitHomeGutters();refreshHomeOverflow()})
+  }
+});
+if(document.fonts?.ready)document.fonts.ready.then(function(){if(view==='home')fitHomeGutters()});
 document.addEventListener('scroll',function(e){if(e.target.classList&&(e.target.classList.contains('list')||e.target.classList.contains('home-tail')))upd(e.target)},true);
 document.addEventListener('click',function(e){
   var t=e.target.closest('button');if(!t){var c=e.target.closest('.card');if(c){var h=c.querySelector('[data-go]');if(h){editListId=null;listEditorOpen=false;view=h.dataset.go;medScreen='today';medLogDraft=null;render();window.scrollTo(0,0)}}return}
