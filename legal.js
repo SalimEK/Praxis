@@ -151,8 +151,9 @@ const PraxisLegalPreview={"sha256":"56f9e1c80a3c1b63a9eff0c118ba991e18720d8631f6
     const title = el('h1', required ? 'Review the Stamilevo: Living terms' : 'Legal documents & acceptance history');
     title.id = 'praxis-legal-title'; panel.setAttribute('aria-labelledby',title.id);
     const brand=el('header');brand.className='praxis-legal-brand';
-    const logo=el('img');logo.src='./assets/stamilevo-living-circle-mark.svg';logo.alt='';
-    const branding=el('div');branding.append(el('strong','Stamilevo: Living'),el('p','Your life, in every tense.'));
+    const logo=el('img');logo.className='stamilevo-legal-mark';logo.src='./assets/stamilevo-living-circle-mark.svg';logo.alt='';
+    const type=el('img');type.className='stamilevo-shared-wordmark';type.src='./assets/stamilevo-living-wordmark.svg';type.alt='Stamilevo: Living';
+    const word=el('strong');word.append(type);const branding=el('div');branding.append(word,el('p','Your life, in every tense.'));
     brand.append(logo,branding);panel.append(brand);
     const heading=el('div');heading.className='praxis-legal-heading';heading.append(title);
     if(!required){

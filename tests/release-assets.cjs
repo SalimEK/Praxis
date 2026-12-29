@@ -54,4 +54,13 @@ for (const url of [mark,touchIcon,...manifest.icons.map(x => x.src)]) {
 }
 assert.ok(worker.includes('./assets/Stamilevo-Living-Legal-Package.pdf'), 'the legal PDF is cached offline');
 assert.ok(read('.github/workflows/pages.yml').includes('assets/Stamilevo-Living-Legal-Package.pdf'), 'the legal PDF is published');
-console.log('PASS: versions, scope and startup content policy match the release');
+const wordmark='./assets/stamilevo-living-wordmark.svg';
+assert.ok(read('app.js').includes(wordmark));
+assert.ok(read('legal.js').includes(wordmark));
+assert.ok(worker.includes(wordmark));
+assert.ok(read('.github/workflows/pages.yml').includes(wordmark.slice(2)));
+assert.ok(read(wordmark).includes('aria-label="Stamilevo: Living"'));
+assert.ok(read('styles.css').includes('width:135px;max-width:100%;height:auto'));
+assert.equal(manifest.theme_color,'#c7dcf8');
+assert.equal(manifest.background_color,'#c7dcf8');
+console.log('PASS: versions, scope, startup content policy and shared wordmark match the release');

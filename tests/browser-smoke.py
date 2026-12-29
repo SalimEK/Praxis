@@ -44,7 +44,7 @@ def section_rows(page):
 def open_app(page):
     page.add_init_script("try { localStorage.setItem('praxis_tour_seen_v1','1') } catch (e) {}");goto_accepted(page, url, wait_until='domcontentloaded')
     page.wait_for_function('window.__praxisStarted === true')
-    assert ' '.join(page.locator('h1').first.inner_text().split()) == 'Stamilevo: Living'
+    assert page.locator('h1').first.get_attribute('aria-label') == 'Stamilevo: Living'
 
 def new_habit(page, schedule, label):
     act(page, 'new')
