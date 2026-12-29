@@ -1,4 +1,4 @@
-# Praxis release checklist
+# Stamilevo: Living release checklist
 
 Use disposable profiles and synthetic data only. Never put exported records, personal screenshots, or secrets in GitHub, workflow logs, or test fixtures. Keep installed iPhone data and older localStorage keys in place.
 
@@ -11,7 +11,7 @@ Use disposable profiles and synthetic data only. Never put exported records, per
 - [ ] Confirm a backup on a physical iPhone only after saving and opening it in Files. Test both the on-device copy and a separate iCloud Drive copy and restore from a second disposable install/profile. The app records only user-confirmed backup dates; it cannot verify iCloud sync automatically. Check the 7/14-day reminders when implemented.
 - [ ] Recheck uninstall and Clear Website Data guidance. Neither offline assets nor the installed icon is a backup. Do not use real user data to test clearing, reinstalling, or opening on a new origin.
 
-- [ ] The Praxis rebrand opens at the original install URL, reads existing local data, and can import historical Daywell backups. The manifest name may change; its start URL and scope must not.
+- [ ] The new Living installation opens under its official renamed URL and can import historical Daywell backups. A path change may require reinstallation; preserve backup data first. The manifest name may change; its start URL and scope must not.
 
 ## 2. Interactions and layout
 
@@ -50,7 +50,7 @@ python tests/wide-layout.py
 python tests/section-palettes.py
 python tests/section-completion.py
 python tests/medicine-schedule.py
-python tests/browser-smoke.py --url https://salimek.github.io/Praxis/
+python tests/browser-smoke.py --url https://salimek.github.io/Stamilevo-Living/
 ```
 
 The browser smoke writes only **synthetic data in its new, disposable profiles**. It covers startup, daily navigation, five habit wizard choices, list operations, JSON transfer between two new profiles, and local warm offline boot. The upgrade test additionally checks two local releases and missing-asset behavior. It does not certify physical iPhone behavior, real user records, iCloud sync, or every legacy migration.

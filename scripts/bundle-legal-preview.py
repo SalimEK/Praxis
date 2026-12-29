@@ -4,7 +4,7 @@ import base64, hashlib, io, json, re, sys
 import fitz
 from PIL import Image
 root=Path(__file__).resolve().parents[1]
-pdf=root/'assets/Praxis-Legal-Package.pdf'
+pdf=root/'assets/Stamilevo-Living-Legal-Package.pdf'
 file=root/'legal.js'
 pages=[]
 with fitz.open(pdf) as doc:

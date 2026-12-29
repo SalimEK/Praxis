@@ -4,9 +4,9 @@ const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('nod
 const worker=fs.readFileSync('sw.js','utf8'),handlers={};
 const release=worker.match(/const RELEASE = '([^']+)'/)[1];
 let skip=0,windows=[],replies=[],deleted=[];
-const self={registration:{scope:'https://example.test/Praxis/'},clients:{matchAll:async()=>windows},skipWaiting:async()=>{skip++},addEventListener:(k,f)=>handlers[k]=f};
-vm.runInNewContext(worker,{self,URL,Set,Promise,Date,Request,Response,caches:{keys:async()=>['daywell-shell:https://example.test/Praxis/:94','daywell-shell:https://example.test/Praxis/:'+release,'praxis-calendar-local-v1','daywell-shell:https://example.test/Pipe-Curator/:1'],delete:async k=>deleted.push(k)}});
-const owner={type:'window',id:'1',url:'https://example.test/Praxis/'},other={type:'window',id:'2',url:'https://example.test/Praxis/index.html'};
+const self={registration:{scope:'https://example.test/Stamilevo-Living/'},clients:{matchAll:async()=>windows},skipWaiting:async()=>{skip++},addEventListener:(k,f)=>handlers[k]=f};
+vm.runInNewContext(worker,{self,URL,Set,Promise,Date,Request,Response,caches:{keys:async()=>['daywell-shell:https://example.test/Stamilevo-Living/:94','daywell-shell:https://example.test/Stamilevo-Living/:'+release,'praxis-calendar-local-v1','daywell-shell:https://example.test/Pipe-Curator/:1'],delete:async k=>deleted.push(k)}});
+const owner={type:'window',id:'1',url:'https://example.test/Stamilevo-Living/'},other={type:'window',id:'2',url:'https://example.test/Stamilevo-Living/index.html'};
 async function send(type,source,clients){
   windows=clients;replies=[];let pending;
   handlers.message({data:{type},source,ports:[{postMessage:x=>replies.push(x.result)}],waitUntil:p=>{pending=p}});
@@ -22,7 +22,7 @@ async function send(type,source,clients){
   assert.equal(skip,1);
   assert.deepEqual(deleted,[],'no cache removal before activation');
   let pending;handlers.activate({waitUntil:p=>pending=p});await pending;
-  assert.deepEqual(deleted,['daywell-shell:https://example.test/Praxis/:94'],'only old Praxis shell removed, never calendar or other apps');
+  assert.deepEqual(deleted,['daywell-shell:https://example.test/Stamilevo-Living/:94'],'only old Living shell removed, never calendar or other apps');
   const app=fs.readFileSync('app.js','utf8'),start=app.indexOf('function praxisUpdateBlockReason(){'),end=app.indexOf('\nfunction render(){',start);
   const appCtx={view:'home',demoMode:false,listEditorOpen:false,hbad:false,storageIssue:'',bStates:{},document:{querySelector:()=>null}};
   vm.createContext(appCtx);vm.runInContext(app.slice(start,end),appCtx);const block=()=>vm.runInContext('praxisUpdateBlockReason()',appCtx);

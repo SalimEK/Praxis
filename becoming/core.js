@@ -1,6 +1,6 @@
 /* Copyright (c) 2026 Salim El Khoury. All Rights Reserved for proprietary material. Third-party rights and the applicable terms in LICENSE and legal/THIRD-PARTY.md prevail. */
 /* Becoming: module registry and integrated personal-growth dashboard.
-   Loaded before app.js; all persisted records live in the existing Praxis store. */
+   Loaded before app.js; all persisted records live in the existing Stamilevo: Living store. */
 var BECOMING_MODULES=Object.create(null);
 var B_KEYS=['meditation','fitness','nutrition','wellbeing','development','relationships','cognition'];
 var bPage='dashboard',bStates=Object.create(null),bMessage='',bJourneyId='',bInsightPeriod=7,bInsightReturn=false;
@@ -277,7 +277,7 @@ function becomingScreen(){
   var inner=m?m.render(bAPI(bPage)):bPage==='dashboard'?bDashboard():bPage==='journal'?bjJournal():bPage==='personalise'?bPersonalise():bPage==='insights'?bInsights():bJourneyView();
   return '<div class="sv becoming b-page'+(m?' b-tone-'+bPage:bPage==='dashboard'?' b-dashboard':'')+'">'+sectionHeader(title,subtitle||'')+
     (bPage==='dashboard'?'':'<button class="bk b-back" type="button" data-baction="b-back">‹ Back</button>')+
-    '<div class="b-content">'+inner+'</div><p class="b-status" role="status">'+esc(bMessage)+'</p><p class="b-footer">'+(demoMode?'Demo · sample data only · changes aren’t saved':'Private on this device · included in your Praxis backup')+'</p></div>';
+    '<div class="b-content">'+inner+'</div><p class="b-status" role="status">'+esc(bMessage)+'</p><p class="b-footer">'+(demoMode?'Demo · sample data only · changes aren’t saved':'Private on this device · included in your Stamilevo: Living backup')+'</p></div>';
 }
 function bAction(a,button){
   if(privacyHidden||view!=='Becoming')return;

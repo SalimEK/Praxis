@@ -1,7 +1,7 @@
 /* BEGIN GENERATED BECOMING MODULES: edit becoming/*.js, then run node scripts/bundle-becoming.cjs */
 /* Copyright (c) 2026 Salim El Khoury. All Rights Reserved for proprietary material. Third-party rights and the applicable terms in LICENSE and legal/THIRD-PARTY.md prevail. */
 /* Becoming: module registry and integrated personal-growth dashboard.
-   Loaded before app.js; all persisted records live in the existing Praxis store. */
+   Loaded before app.js; all persisted records live in the existing Stamilevo: Living store. */
 var BECOMING_MODULES=Object.create(null);
 var B_KEYS=['meditation','fitness','nutrition','wellbeing','development','relationships','cognition'];
 var bPage='dashboard',bStates=Object.create(null),bMessage='',bJourneyId='',bInsightPeriod=7,bInsightReturn=false;
@@ -278,7 +278,7 @@ function becomingScreen(){
   var inner=m?m.render(bAPI(bPage)):bPage==='dashboard'?bDashboard():bPage==='journal'?bjJournal():bPage==='personalise'?bPersonalise():bPage==='insights'?bInsights():bJourneyView();
   return '<div class="sv becoming b-page'+(m?' b-tone-'+bPage:bPage==='dashboard'?' b-dashboard':'')+'">'+sectionHeader(title,subtitle||'')+
     (bPage==='dashboard'?'':'<button class="bk b-back" type="button" data-baction="b-back">‹ Back</button>')+
-    '<div class="b-content">'+inner+'</div><p class="b-status" role="status">'+esc(bMessage)+'</p><p class="b-footer">'+(demoMode?'Demo · sample data only · changes aren’t saved':'Private on this device · included in your Praxis backup')+'</p></div>';
+    '<div class="b-content">'+inner+'</div><p class="b-status" role="status">'+esc(bMessage)+'</p><p class="b-footer">'+(demoMode?'Demo · sample data only · changes aren’t saved':'Private on this device · included in your Stamilevo: Living backup')+'</p></div>';
 }
 function bAction(a,button){
   if(privacyHidden||view!=='Becoming')return;
@@ -574,7 +574,7 @@ function bDemoReviewHistory(candidate,day){
       'Sense your body as a whole and gently return to your surroundings.'
     ]}
   ];
-  // These lessons and cues are original Praxis content. The course is open in
+  // These lessons and cues are original Stamilevo: Living content. The course is open in
   // any order; progress is derived from actual logged practice, not page visits.
   const course = [
     {id:'foundation-1',title:'Begin with attention',minutes:5,summary:'Notice where attention is now, rather than trying to make the mind blank.',lesson:'Attention is not the same as the absence of thought. Practising means noticing when you have drifted and choosing to return. The return is the exercise, not an interruption.',prompts:['Find a comfortable position. Let breathing happen naturally.','Notice one place where the breath is easiest to feel.','When you realise attention has moved, acknowledge that moment of recognition.','Return gently, without counting mistakes.']},
@@ -761,7 +761,7 @@ function bDemoReviewHistory(candidate,day){
       B.field('Interval bell (minutes, 0 = none)','bmed-interval','number',Number.isFinite(c.interval)?c.interval:0,'min="0" max="60" step="1" inputmode="numeric"')+
       '<label for="bmed-pre-note">Intention or notes</label><textarea id="bmed-pre-note" rows="2" maxlength="1200" placeholder="What would you like to practise?">'+B.escape(c.notes||'')+'</textarea>'+
       '<div class="b-actions">'+B.button('Start session','med-start',' class="b-primary"')+'</div>'+
-      '<p class="b-muted">Keep Praxis open while using the timer. Spoken guidance, bells and breathing cues work in the foreground only.</p>')
+      '<p class="b-muted">Keep Stamilevo: Living open while using the timer. Spoken guidance, bells and breathing cues work in the foreground only.</p>')
   }
   function timerCard(B,s){
     const t=s.timer,e=elapsed(t),p=getPractice(t.practice),g=guide(t);
@@ -779,7 +779,7 @@ function bDemoReviewHistory(candidate,day){
         (!t.complete?B.button(t.running?'Pause':'Resume',t.running?'med-pause':'med-resume'):'')+
         B.button(t.complete?'Save session':'Finish & log','med-finish',' class="b-primary"')+
         B.button('Cancel session','med-cancel')+'</div>'+
-      '<p class="b-muted">The timer pauses if you leave this screen or put Praxis in the background. There is no lock-screen alarm.</p>')
+      '<p class="b-muted">The timer pauses if you leave this screen or put Stamilevo: Living in the background. There is no lock-screen alarm.</p>')
   }
   function library(B){
     return B.card('Practices for mind and character',
@@ -1111,7 +1111,7 @@ function bDemoReviewHistory(candidate,day){
   function timer(B){
     var t=B.state.draft.rest||{seconds:90,deadline:0,remaining:90},left=t.deadline?Math.max(0,Math.ceil((t.deadline-Date.now())/1000)):t.remaining;
     return '<div class="b-card"><h3>Rest timer</h3><p id="fit-rest-clock" aria-live="off" style="font-size:clamp(2rem,6vw,3rem);font-variant-numeric:tabular-nums;text-align:center">'+timeText(left)+'</p>'+
-      num(B,'Rest interval (seconds)','restSeconds',t.seconds,10,900,1)+'<div class="b-actions">'+btn(B,t.deadline&&left>0?'Pause':'Start / resume',t.deadline&&left>0?'fit-rest-pause':'fit-rest-start')+btn(B,'Restart','fit-rest-restart')+btn(B,'Reset','fit-rest-reset')+'</div><p id="fit-rest-status" aria-live="polite" class="b-muted">'+(left===0?'Rest finished.':t.deadline?'Counting down…':'Ready')+'</p><small>Works here while Praxis is open. No background alarm is promised.</small></div>'
+      num(B,'Rest interval (seconds)','restSeconds',t.seconds,10,900,1)+'<div class="b-actions">'+btn(B,t.deadline&&left>0?'Pause':'Start / resume',t.deadline&&left>0?'fit-rest-pause':'fit-rest-start')+btn(B,'Restart','fit-rest-restart')+btn(B,'Reset','fit-rest-reset')+'</div><p id="fit-rest-status" aria-live="polite" class="b-muted">'+(left===0?'Rest finished.':t.deadline?'Counting down…':'Ready')+'</p><small>Works here while Stamilevo: Living is open. No background alarm is promised.</small></div>'
   }
   function attachTimer(B){
     stopTimerUI();
@@ -1364,7 +1364,7 @@ function recipeForm(B){let r=B.state.recipeDraft||{title:'',servings:1,ingredien
 }
 function captureRecipe(B){let r=B.state.recipeDraft;r.title=clean(B.value('bn-name'));r.servings=B.value('bn-servings');r.notes=clean(B.value('bn-notes'));return r}
 function ingredientForm(B){let r=B.state.ingredientDraft;return B.card('Recipe ingredient','<strong>'+B.escape(r.title)+'</strong><p class="b-muted">'+B.escape(nutritext(r.sourceNutrients))+' per 100 g</p>'+input(B,'Amount (g)','bn-amount','number',r.quantity||100,'min="0.001" max="100000" step="any"')+'<div class="b-actions">'+btn(B,'‹ Back','ingredients-back')+btn(B,'Add to recipe','save-ingredient')+'</div>')}
-function targetForm(B){let t=target(B);return B.card('Your targets','<p class="b-muted">Set your own daily targets if useful. Praxis does not prescribe nutrition or hydration amounts. Leave any field blank to remove its target.</p>'+nutrientFields(B,t.nutrients||{})+input(B,'Water (ml)','bn-water','number',t.water||'','min="0" max="100000" step="any"')+'<div class="b-actions">'+btn(B,'‹ Back','back')+btn(B,'Save targets','save-targets')+'</div>')}
+function targetForm(B){let t=target(B);return B.card('Your targets','<p class="b-muted">Set your own daily targets if useful. Stamilevo: Living does not prescribe nutrition or hydration amounts. Leave any field blank to remove its target.</p>'+nutrientFields(B,t.nutrients||{})+input(B,'Water (ml)','bn-water','number',t.water||'','min="0" max="100000" step="any"')+'<div class="b-actions">'+btn(B,'‹ Back','back')+btn(B,'Save targets','save-targets')+'</div>')}
 function insights(B){let count=B.state.period===30?30:7,all=list(B,'intake'),waters=list(B,'water'),days=Array.from({length:count},(_,i)=>dayOffset(B.today(),i-count+1)),t=target(B),
  data=days.map(d=>({date:d,rows:all.filter(r=>r.date===d),water:waters.filter(r=>r.date===d)})),logged=data.filter(d=>d.rows.length).length;
  let avg=NUT.slice(0,5).map(([k,l,u])=>{let full=data.filter(d=>d.rows.length&&d.rows.every(r=>num(r.nutrients?.[k]))),a=full.length?full.reduce((n,d)=>n+totals(d.rows).known[k],0)/full.length:undefined;return '<div class="b-row"><span>'+B.escape(l)+'</span><strong>'+fmt(a)+(num(a)?' '+u+' · '+full.length+' day(s)':'')+'</strong></div>'}).join('');
@@ -1968,7 +1968,7 @@ BECOMING_MODULES.nutrition={title:'Nutrition',icon:'◉',description:'Meals, hyd
     const index=Math.floor(Date.parse(B.today()+'T00:00:00Z')/86400000)%insights.length;
     const daily=insights[index], stoics=insights.filter(x=>x.topic==='Stoicism');
     const stoic=stoics[Math.floor(Date.parse(B.today()+'T00:00:00Z')/86400000)%stoics.length];
-    return B.card('Daily insight','<p class="b-muted">'+B.escape(daily.topic)+' · 3–5 min · Original Praxis lesson</p><h3>'+B.escape(daily.title)+'</h3><p>'+B.escape(daily.idea)+'</p><div class="b-actions">'+btn(B,lessonRecord(rs,daily.id)?'Revisit insight':'Explore & practise','insight-open',daily.id,'b-primary')+'</div>')+
+    return B.card('Daily insight','<p class="b-muted">'+B.escape(daily.topic)+' · 3–5 min · Original Stamilevo: Living lesson</p><h3>'+B.escape(daily.title)+'</h3><p>'+B.escape(daily.idea)+'</p><div class="b-actions">'+btn(B,lessonRecord(rs,daily.id)?'Revisit insight':'Explore & practise','insight-open',daily.id,'b-primary')+'</div>')+
       B.card('Daily Stoic practice','<p class="b-muted">An original reflection, not the commercial Daily Stoic book.</p><h3>'+B.escape(stoic.title)+'</h3><p>'+B.escape(stoic.prompt)+'</p>'+btn(B,'Reflect & practise','insight-open',stoic.id))+
       B.card('Keep what you learn','<div class="b-grid"><div><strong>'+learned+' / '+insights.length+'</strong><br><small>Insights completed</small></div><div><strong>'+due.length+'</strong><br><small>Reviews due</small></div></div><p class="b-muted">Recall an idea before revealing it. Reviews are scheduled after 1, 3, 7, 14 and 30 days based on your own recall.</p>'+ (due.length?btn(B,'Review next','insight-review',due[0].id,'b-primary'):'<p class="b-muted">No reviews due today.</p>')+
       '<details><summary>Completed insights & review history</summary>'+list(B,rs.filter(r=>['insight','insight-review'].includes(r.kind)),'Nothing completed yet.',r=>formatEntry(B,r,rs))+'</details>')+
@@ -1978,10 +1978,10 @@ BECOMING_MODULES.nutrition={title:'Nutrition',icon:'◉',description:'Meals, hyd
     const x=insightById(B.state.insight);if(!x){B.state.insight=null;return insightPicker(B,rs)}
     const r=lessonRecord(rs,x.id), reviewing=B.state.review, reveal=B.state.reveal;
     if(reviewing) return B.card('Recall · '+x.title,'<p>Explain the main idea in your own words before revealing it.</p>'+(!reveal?btn(B,'Reveal idea','insight-reveal',null,'b-primary'):'<p>'+B.escape(x.idea)+'</p><p class="b-muted">How well did you recall it?</p><div class="b-actions">'+btn(B,'Again tomorrow','insight-again',x.id)+btn(B,'Recalled well','insight-known',x.id,'b-primary')+'</div>')+btn(B,'‹ Back','insight-back'));
-    return B.card(x.title,'<p class="b-muted">'+B.escape(x.topic)+' · Original Praxis lesson</p><p>'+B.escape(x.idea)+'</p><h3>Reflect</h3><p>'+B.escape(x.prompt)+'</p><h3>Put it into practice</h3><p>'+B.escape(x.practice)+'</p>'+area(B,'Your reflection (optional)','bd-insight-notes',r?.notes)+area(B,'Your next action (optional)','bd-insight-next',r?.next,500)+'<div class="b-actions">'+btn(B,'‹ Back','insight-back')+btn(B,r?'Save reflection':'Mark completed','insight-complete',x.id,'b-primary')+(r?btn(B,'Review now','insight-review',x.id):'')+'</div>'+(r?'<p class="b-muted">Completed '+B.escape(r.date)+' · Next review '+B.escape(reviewDue(rs,x.id))+'</p>':''));
+    return B.card(x.title,'<p class="b-muted">'+B.escape(x.topic)+' · Original Stamilevo: Living lesson</p><p>'+B.escape(x.idea)+'</p><h3>Reflect</h3><p>'+B.escape(x.prompt)+'</p><h3>Put it into practice</h3><p>'+B.escape(x.practice)+'</p>'+area(B,'Your reflection (optional)','bd-insight-notes',r?.notes)+area(B,'Your next action (optional)','bd-insight-next',r?.next,500)+'<div class="b-actions">'+btn(B,'‹ Back','insight-back')+btn(B,r?'Save reflection':'Mark completed','insight-complete',x.id,'b-primary')+(r?btn(B,'Review now','insight-review',x.id):'')+'</div>'+(r?'<p class="b-muted">Completed '+B.escape(r.date)+' · Next review '+B.escape(reviewDue(rs,x.id))+'</p>':''));
   }
   function classics(B,rs) {
-    if(typeof PRAXIS_CLASSICS==='undefined')return B.card('Reflections in Words','<p>The reading library could not load. Reopen Praxis online to finish the update.</p>');
+    if(typeof PRAXIS_CLASSICS==='undefined')return B.card('Reflections in Words','<p>The reading library could not load. Reopen Stamilevo: Living online to finish the update.</p>');
     const books=PRAXIS_CLASSICS, key=books[B.state.classicBook]?B.state.classicBook:'marcus', book=books[key];
     function done(k,i){return rs.find(r=>r.kind==='classic-day'&&r.bookId===k&&r.day===i+1)}
     const first=book.days.findIndex((_,i)=>!done(key,i));
@@ -1996,7 +1996,7 @@ BECOMING_MODULES.nutrition={title:'Nutrition',icon:'◉',description:'Meals, hyd
       B.card(book.title,'<p class="b-muted">'+B.escape(book.author)+' · '+B.escape(book.edition)+'</p><p class="b-muted">Day '+(pos+1)+' of '+book.days.length+' · '+day.words+' words · '+(saved?'✓ completed '+B.escape(saved.date):'Not completed')+'</p>'+nav+B.field('Jump to day','bd-classic-day','number',pos+1,'min="1" max="'+book.days.length+'" inputmode="numeric"')+btn(B,'Go to day','classic-jump')+'<div class="b-classic-text">'+body+'</div>'+
       (day.notes.length?'<details><summary>Translator’s notes</summary>'+day.notes.map(([n,text])=>'<p><strong>['+B.escape(n)+']</strong> '+B.escape(text)+'</p>').join('')+'</details>':'')+
       '<h3>Personal reflection</h3>'+area(B,'What stands out? (optional)','bd-classic-notes',saved?.notes)+area(B,'What will I put into practice? (optional)','bd-classic-next',saved?.next,500)+'<div class="b-actions">'+btn(B,saved?'Save reflection':'Mark day completed','classic-complete',null,'b-primary')+(saved?btn(B,'Undo completion','classic-undo',saved.id):'')+'</div>'+nav+
-      '<details><summary>Edition and source</summary><p>Complete author text in English; not a summary or a modern translation. Reading day boundaries are added by Praxis. Original editorial notes are available above when present. Introductory essays and publisher front matter are not part of the daily readings.</p><p>Text: <a href="'+B.escape(book.url)+'" target="_blank" rel="noopener noreferrer">Standard Ebooks</a>. Historical translation; transcription contributions dedicated under CC0 1.0. No ownership claim over these texts.</p></details>');
+      '<details><summary>Edition and source</summary><p>Complete author text in English; not a summary or a modern translation. Reading day boundaries are added by Stamilevo: Living. Original editorial notes are available above when present. Introductory essays and publisher front matter are not part of the daily readings.</p><p>Text: <a href="'+B.escape(book.url)+'" target="_blank" rel="noopener noreferrer">Standard Ebooks</a>. Historical translation; transcription contributions dedicated under CC0 1.0. No ownership claim over these texts.</p></details>');
   }
 
   // Restore validation mirrors the editor's allowed kinds, values and limits.
@@ -2406,7 +2406,7 @@ function focus(B){
   return B.card('Break complete','<p>Ease into your next activity when you feel ready.</p><div class="b-actions">'+btn(B,'Done','focus-discard','','b-primary')+'</div>');
  }
  if(f.running)startClock(B);
- return B.card(f.phase==='focus'?'Focus block':'Recovery break','<h3>'+B.escape(f.phase==='focus'?f.title:'Rest your attention')+'</h3><div id="cog-clock" style="text-align:center;font-size:3rem;font-weight:700;font-variant-numeric:tabular-nums">'+display+'</div><p class="b-muted" style="text-align:center">'+(f.running?'Timer running':'Paused')+' · Keep Praxis visible. No background alarm is promised.</p><div class="b-actions">'+btn(B,f.running?'Pause':'Resume','focus-toggle','','b-primary')+btn(B,f.phase==='focus'?'Finish early':'End break','focus-finish')+btn(B,'Discard','focus-discard')+'</div>');
+ return B.card(f.phase==='focus'?'Focus block':'Recovery break','<h3>'+B.escape(f.phase==='focus'?f.title:'Rest your attention')+'</h3><div id="cog-clock" style="text-align:center;font-size:3rem;font-weight:700;font-variant-numeric:tabular-nums">'+display+'</div><p class="b-muted" style="text-align:center">'+(f.running?'Timer running':'Paused')+' · Keep Stamilevo: Living visible. No background alarm is promised.</p><div class="b-actions">'+btn(B,f.running?'Pause':'Resume','focus-toggle','','b-primary')+btn(B,f.phase==='focus'?'Finish early':'End break','focus-finish')+btn(B,'Discard','focus-discard')+'</div>');
 }
 function plan(B){
  var p=currentPlan(B),start=datePlus(B.today(),-6),ss=sessions(B).filter(function(r){return r.date>=start&&r.date<=B.today()&&(p.domains||[]).includes(r.domain)}),days=new Set(ss.map(function(r){return r.date})),minutes=ss.reduce(function(n,r){return n+Number(r.minutes||0)},0);
@@ -3094,7 +3094,7 @@ function home(){
   }
   var progressControl=privacyHidden?'<span class="cap home-private-progress" aria-label="Progress hidden"><b>···</b><span class="bar"></span></span>':
     '<span class="cap" title="Daily progress" aria-label="Daily progress '+p[0]+' of '+p[1]+'"><b>'+sectionChart+p[0]+'/'+p[1]+'</b><span class="bar"><i style="width:'+(p[1]?p[0]/p[1]*100:0)+'%"></i></span></span>';
-  return '<div class="hdr"><div class="home-brand"><img class="home-brand-mark" src="./assets/praxis-circle-mark.svg" width="42" height="42" alt=""><div><h1 class="home-wordmark"><span class="stamilevo-wordmark-prefix">Stamilevo:</span> <span class="stamilevo-wordmark-subbrand">Living</span></h1><p class="tag home-tagline">Your life, in every tense.</p></div></div><div class="rt">'+(demoMode?'<button class="privacy-exit" type="button" data-demo-exit title="Exit demo">Exit demo</button>':'')+progressControl+(demoMode?'':privacyEye())+'<button class="ib" data-go="Settings" aria-label="Settings"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="praxis-cog-face" x1="0%" y1="0%" x2="36%" y2="100%"><stop offset="0%" stop-color="#fff"/><stop offset="34%" stop-color="#f7fbff"/><stop offset="54%" stop-color="#ccd9e7"/><stop offset="73%" stop-color="#9cb0c7"/><stop offset="100%" stop-color="#eef5ff"/></linearGradient><linearGradient id="praxis-cog-rim" x1="8%" y1="0%" x2="30%" y2="100%"><stop offset="0%" stop-color="#8295ad"/><stop offset="33%" stop-color="#b9c7d7"/><stop offset="100%" stop-color="#415875"/></linearGradient></defs><path d="M9.5 2.5h5l.5 2.7 1.5.9 2.6-.9 2.5 4.3-2.1 1.8v1.4l2.1 1.8-2.5 4.3-2.6-.9-1.5.9-.5 2.7h-5L9 18.8l-1.5-.9-2.6.9-2.5-4.3 2.1-1.8v-1.4L2.4 9.5l2.5-4.3 2.6.9L9 5.2z M15.4 12a3.4 3.4 0 1 0-6.8 0 3.4 3.4 0 1 0 6.8 0z" fill="#5b708b" stroke="#526984" stroke-width=".55" stroke-linejoin="round" fill-rule="evenodd" transform="translate(0 .75)"/><path d="M9.5 2.5h5l.5 2.7 1.5.9 2.6-.9 2.5 4.3-2.1 1.8v1.4l2.1 1.8-2.5 4.3-2.6-.9-1.5.9-.5 2.7h-5L9 18.8l-1.5-.9-2.6.9-2.5-4.3 2.1-1.8v-1.4L2.4 9.5l2.5-4.3 2.6.9L9 5.2z M15.4 12a3.4 3.4 0 1 0-6.8 0 3.4 3.4 0 1 0 6.8 0z" fill="url(#praxis-cog-face)" stroke="url(#praxis-cog-rim)" stroke-width=".72" stroke-linejoin="round" fill-rule="evenodd"/><path d="M9.9 3.1H14m-8.6 3 2.1.7m9.2 0 2.1-.7" stroke="#fff" stroke-width=".55" stroke-linecap="round" fill="none"/></svg></button></div></div>'+
+  return '<div class="hdr"><div class="home-brand"><img class="home-brand-mark" src="./assets/stamilevo-living-circle-mark.svg" width="42" height="42" alt=""><div><h1 class="home-wordmark"><span class="stamilevo-wordmark-prefix">Stamilevo:</span> <span class="stamilevo-wordmark-subbrand">Living</span></h1><p class="tag home-tagline">Your life, in every tense.</p></div></div><div class="rt">'+(demoMode?'<button class="privacy-exit" type="button" data-demo-exit title="Exit demo">Exit demo</button>':'')+progressControl+(demoMode?'':privacyEye())+'<button class="ib" data-go="Settings" aria-label="Settings"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="praxis-cog-face" x1="0%" y1="0%" x2="36%" y2="100%"><stop offset="0%" stop-color="#fff"/><stop offset="34%" stop-color="#f7fbff"/><stop offset="54%" stop-color="#ccd9e7"/><stop offset="73%" stop-color="#9cb0c7"/><stop offset="100%" stop-color="#eef5ff"/></linearGradient><linearGradient id="praxis-cog-rim" x1="8%" y1="0%" x2="30%" y2="100%"><stop offset="0%" stop-color="#8295ad"/><stop offset="33%" stop-color="#b9c7d7"/><stop offset="100%" stop-color="#415875"/></linearGradient></defs><path d="M9.5 2.5h5l.5 2.7 1.5.9 2.6-.9 2.5 4.3-2.1 1.8v1.4l2.1 1.8-2.5 4.3-2.6-.9-1.5.9-.5 2.7h-5L9 18.8l-1.5-.9-2.6.9-2.5-4.3 2.1-1.8v-1.4L2.4 9.5l2.5-4.3 2.6.9L9 5.2z M15.4 12a3.4 3.4 0 1 0-6.8 0 3.4 3.4 0 1 0 6.8 0z" fill="#5b708b" stroke="#526984" stroke-width=".55" stroke-linejoin="round" fill-rule="evenodd" transform="translate(0 .75)"/><path d="M9.5 2.5h5l.5 2.7 1.5.9 2.6-.9 2.5 4.3-2.1 1.8v1.4l2.1 1.8-2.5 4.3-2.6-.9-1.5.9-.5 2.7h-5L9 18.8l-1.5-.9-2.6.9-2.5-4.3 2.1-1.8v-1.4L2.4 9.5l2.5-4.3 2.6.9L9 5.2z M15.4 12a3.4 3.4 0 1 0-6.8 0 3.4 3.4 0 1 0 6.8 0z" fill="url(#praxis-cog-face)" stroke="url(#praxis-cog-rim)" stroke-width=".72" stroke-linejoin="round" fill-rule="evenodd"/><path d="M9.9 3.1H14m-8.6 3 2.1.7m9.2 0 2.1-.7" stroke="#fff" stroke-width=".55" stroke-linecap="round" fill="none"/></svg></button></div></div>'+
   dpanel()+
   '<div class="grid'+(privacyHidden?' grid-private':'')+'">'+['Habits','To-do','Events','Medicine'].map(function(k){return card(k,!privacyHidden&&(real(k)||isT))}).join('')+'</div>'+
   '<div class="home-card-spacer" aria-hidden="true"></div>'+wide('Groceries')+wide('Notes')}
@@ -3161,7 +3161,7 @@ function exportBackup(){
   if(hbad){alert('Stamilevo: Living data is in recovery mode. Save the unreadable data instead.');return}
   var now=new Date().toISOString(),p={app:BACKUP_APP,schemaVersion:4,createdAt:now,data:HS};
   try{
-    validState(HS);downloadFile(p,'praxis-backup-'+now.slice(0,10)+'.json');pendingBackup=now;try{localStorage.setItem(BK+'-pending',now)}catch(ignore){}render()
+    validState(HS);downloadFile(p,'stamilevo-living-backup-'+now.slice(0,10)+'.json');pendingBackup=now;try{localStorage.setItem(BK+'-pending',now)}catch(ignore){}render()
   }catch(e){alert('Could not prepare the backup file.')}
 }
 function confirmBackupCopy(){

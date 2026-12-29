@@ -2002,3 +2002,15 @@ h1{background:linear-gradient(90deg,#2F6FE4,#7C5CE0);-webkit-background-clip:tex
 @media(forced-colors:active){
   #app.fit .home-wordmark,#app.fit .stamilevo-wordmark-prefix{color:CanvasText;-webkit-text-stroke:0}
 }
+
+/* Suite wordmark: silver chrome with a sharp edge and restrained relief shadow.
+   Avoid blurred filters; a one-pixel shadow provides definition. */
+#app.fit .home-wordmark {filter:none;line-height:1.02;letter-spacing:.1px;-webkit-text-stroke:.43px #6d839a;text-shadow:0 1px 0 rgba(91,111,135,.24)}
+#app.fit .stamilevo-wordmark-prefix {font-size:13px;font-weight:700;line-height:1.1;color:inherit;-webkit-text-stroke:.34px #6d839a}
+@supports ((background-clip:text) or (-webkit-background-clip:text)){
+  #app.fit .home-wordmark {background:linear-gradient(180deg,#fff 0%,#f4f9ff 34%,#a9b9c9 52%,#fbfdff 65%,#aebdcc 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+}
+#app.fit.wide-view .stamilevo-wordmark-prefix{font-size:16px}
+@media(forced-colors:active){
+  #app.fit .home-wordmark,#app.fit .stamilevo-wordmark-prefix{color:CanvasText;background:none;-webkit-text-stroke:0;text-shadow:none}
+}

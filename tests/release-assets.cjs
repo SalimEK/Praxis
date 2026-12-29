@@ -21,14 +21,21 @@ const manifest = JSON.parse(read('manifest.webmanifest'));
 assert.equal(manifest.scope, './');
 assert.equal(manifest.start_url, './');
 assert.equal(manifest.name, 'Stamilevo: Living');
+assert.equal(manifest.short_name, 'Living');
+assert.equal(manifest.description, 'Your life, in every tense.');
+assert.ok(html.includes('<title>Stamilevo: Living</title>'));
+assert.ok(read('legal/PRIVACY.md').includes('https://salimek.github.io/Stamilevo-Living/'));
+assert.ok(read('legal/EULA.md').includes('https://github.com/SalimEK/Stamilevo-Living'));
+assert.equal(read('LICENSE'),read('legal/EULA.md'));
+assert.ok(!read('legal/PRIVACY.md').includes('https://salimek.github.io/Praxis/'));
 const font = './assets/praxis-wordmark.ttf';
 assert.ok(read('styles.css').includes(font), 'local wordmark is declared');
 assert.ok(worker.includes(font), 'local wordmark is cached for offline use');
 assert.ok(read('.github/workflows/pages.yml').includes(font.slice(2)), 'local wordmark is included in the published artifact');
-const mark = './assets/praxis-circle-mark.svg';
+const mark = './assets/stamilevo-living-circle-mark.svg';
 assert.ok(html.includes(mark), 'favicon references the brand mark');
 assert.ok(read('app.js').includes(mark), 'Home references the same brand mark');
-const touchIcon = './assets/praxis-circle-icon-180.png';
+const touchIcon = './assets/stamilevo-living-circle-icon-180.png';
 assert.ok(html.includes('rel="apple-touch-icon" sizes="180x180" href="' + touchIcon + '"'), 'iPhone install icon is linked');
 assert.deepEqual(manifest.icons.map(x => x.sizes), ['192x192', '512x512']);
 for (const url of [mark,touchIcon,...manifest.icons.map(x => x.src)]) {
@@ -42,6 +49,6 @@ for (const url of [mark,touchIcon,...manifest.icons.map(x => x.src)]) {
     assert.equal(bytes.readUInt32BE(20), n);
   }
 }
-assert.ok(worker.includes('./assets/Praxis-Legal-Package.pdf'), 'the legal PDF is cached offline');
-assert.ok(read('.github/workflows/pages.yml').includes('assets/Praxis-Legal-Package.pdf'), 'the legal PDF is published');
+assert.ok(worker.includes('./assets/Stamilevo-Living-Legal-Package.pdf'), 'the legal PDF is cached offline');
+assert.ok(read('.github/workflows/pages.yml').includes('assets/Stamilevo-Living-Legal-Package.pdf'), 'the legal PDF is published');
 console.log('PASS: versions, scope and startup content policy match the release');

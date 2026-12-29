@@ -4,7 +4,7 @@
 
 Stamilevo: Living (formerly Praxis) is a personal local-first life-management PWA. It includes a dated dashboard, Habits, To-do, Events, Medicine, Shopping and Notes. Stamilevo: Becoming is an independent app. See the [source map and feature status](docs/PROJECT-STATUS.md).
 
-Open the [live app](https://salimek.github.io/Praxis/) in Safari and use Share → Add to Home Screen. App updates arrive over HTTPS. Build 95 adds an in-app update notice and a Check for updates control in Settings. For the first transition from an older build, close and reopen while online if needed. Never reinstall or clear website data to fix layout issues.
+Open the [live app](https://salimek.github.io/Stamilevo-Living/) in Safari and use Share → Add to Home Screen. App updates arrive over HTTPS. Build 95 adds an in-app update notice and a Check for updates control in Settings. For the first transition from an older build, close and reopen while online if needed. Never reinstall or clear website data to fix layout issues.
 
 ## Data and backups
 
@@ -14,9 +14,9 @@ Records stay in browser storage on the origin that serves the app. There is no a
 
 Run `node --check app.js`, `node --check sw.js`, and `for f in tests/*.cjs; do node "$f"; done`. See the [regression checklist](docs/REGRESSION-CHECKLIST.md) for WebKit and native iPhone tests, fixture data, offline upgrades, and live deployment verification. The Pages workflow runs the repeatable Node tests and packages only the static runtime assets.
 
-The repository was renamed from Daywell to Praxis on 23 December 2026. The current Pages URL is /Praxis/. Build 111 adopts the Stamilevo: Living brand while retaining the repository URL, original browser storage identifiers, JSON backup marker, calendar links and legal acceptance for compatibility. The accepted legal documents retain the historical Praxis name and unchanged terms. Export and verify a personal backup before moving to another installed app or origin.
+The current repository and Pages path are `Stamilevo-Living` and `/Stamilevo-Living/`. Earlier releases were named Daywell and Praxis. Build 112 updates the public name, URL, wordmark, asset filenames and legal package (version 1.2). Existing technical storage identifiers, JSON backup marker, calendar identifiers, acceptance receipt key and updater protocol are retained for compatibility; these are not active brand names. Export and verify a personal backup before moving to a new installation. Browser-managed installation storage can be isolated even at the same web origin.
 
-The self-hosted Praxis wordmark font is a renamed subset of Lora, bundled under the [SIL Open Font License](assets/Lora-OFL.txt).
+The retained legacy wordmark font is a renamed subset of Lora, bundled under the [SIL Open Font License](assets/Lora-OFL.txt).
 
 ## Proprietary software and notices
 
@@ -24,11 +24,15 @@ Copyright © 2026 Salim El Khoury. All Rights Reserved for proprietary material,
 
 ## In-app updates
 
-Settings displays a discreet build number and Check for updates. Praxis checks on online launch and return to foreground (throttled). A new service worker prepares and verifies its entire offline cache before showing Update available on Home or Settings. Tapping Update activates only when no other Praxis windows are open and no unsaved editor, session, timer, storage warning or demo is active. Only the requesting window reloads. When all app windows close, the standard waiting-worker lifecycle can activate the new release naturally. The app updates only static shell assets, never personal records or calendar export data. When offline, the current installed version continues to work; update checks happen during use, not while the app is closed.
+Settings displays a discreet build number and Check for updates. Living checks on online launch and return to foreground (throttled). A new service worker prepares and verifies its entire offline cache before showing Update available on Home or Settings. Tapping Update activates only when no other Living windows are open and no unsaved editor, session, timer, storage warning or demo is active. Only the requesting window reloads. When all app windows close, the standard waiting-worker lifecycle can activate the new release naturally. The app updates only static shell assets, never personal records or calendar export data. When offline, the current installed version continues to work; update checks happen during use, not while the app is closed.
 
-Build 96 adds Becoming progress rings for active days, measurable goal completion, each growth pillar and weekly reflection. A pillar with active targets shows average capped target completion; without targets it shows days with logged activity. Archived, future, ended, and disconnected targets are excluded from the overall active progress figure. Daily and historical metrics remain available in expandable details. No storage schema changes.
+## Historical release notes — former combined application
 
-Build 97 opens the legal PDF inside Praxis as an offline reader with page navigation, zoom and a close button returning to the original legal screen. The unchanged PDF is available via native file sharing or browser download. Recovery export appears at acceptance only where a recognized existing records key is present; no record content is read to determine visibility. Legal text version and fingerprint are unchanged. After replacing the original legal PDF, regenerate its preview with scripts/bundle-legal-preview.py (PyMuPDF and Pillow).
+Before Becoming became an independent application, these releases introduced its features.
+
+Build 96 added Becoming progress rings for active days, measurable goal completion, each growth pillar and weekly reflection. A pillar with active targets shows average capped target completion; without targets it shows days with logged activity. Archived, future, ended, and disconnected targets are excluded from the overall active progress figure. Daily and historical metrics remain available in expandable details. No storage schema changes.
+
+Build 97 opens the legal PDF inside Living as an offline reader with page navigation, zoom and a close button returning to the original legal screen. The legal PDF can be accessed via native file sharing or browser download. Recovery export appears at acceptance only where a recognized existing records key is present; no record content is read to determine visibility. In Build 97, the legal text version and fingerprint were unchanged. After replacing the original legal PDF, regenerate its preview with scripts/bundle-legal-preview.py (PyMuPDF and Pillow).
 
 Build 98 replaces acceptance-receipt downloads with a read-only history of dates and license versions. Legal package 1.1 changes only the receipt-related wording and requests renewed acceptance, preserving prior records; the full legal PDF remains downloadable. Previous legal version 1.0 remains recoverable from Git history.
 
