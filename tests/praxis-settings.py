@@ -69,7 +69,7 @@ with sync_playwright() as play:
         if width==430:
             page.screenshot(path='/tmp/praxis-settings-verified.png',full_page=True)
         home.click()
-        page.get_by_role('heading', name='Praxis', exact=True).wait_for()
+        page.get_by_role('heading', name='Stamilevo: Living', exact=True).wait_for()
         context.close()
     browser.close()
 if server: server.shutdown()

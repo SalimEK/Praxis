@@ -104,7 +104,7 @@ with sync_playwright() as p:
     tablet.add_init_script("""Object.defineProperty(navigator,'platform',{get:()=> 'MacIntel'});
       Object.defineProperty(navigator,'maxTouchPoints',{get:()=> 5});""")
     tablet.add_init_script("try { localStorage.setItem('praxis_tour_seen_v1','1') } catch (e) {}");goto_accepted(tablet, url,wait_until='domcontentloaded')
-    tablet.get_by_role('heading',name='Praxis').wait_for()
+    tablet.get_by_role('heading',name='Stamilevo: Living').wait_for()
     for w,h in ((1112,834),(834,1112),(417,1112)):
         tablet.set_viewport_size({'width':w,'height':h})
         assert tablet.locator('#app.wide-view').count()==0

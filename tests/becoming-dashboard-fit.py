@@ -10,7 +10,7 @@ with sync_playwright() as p:
  b=p.chromium.launch(executable_path=chromium,args=["--no-sandbox","--disable-dev-shm-usage","--disable-gpu","--single-process"]) if chromium else p.webkit.launch()
  ctx=b.new_context(**{**p.devices['iPhone 15 Pro Max'],'viewport':{'width':430,'height':932}})
  page=ctx.new_page();page.add_init_script("localStorage.setItem('praxis_tour_seen_v1','1')")
- page.goto(f'http://127.0.0.1:{s.server_port}/');page.locator('#praxis-accept-terms').check();page.get_by_role('button',name='Accept and open Praxis').click();page.locator('.becoming-launch').wait_for()
+ page.goto(f'http://127.0.0.1:{s.server_port}/');page.locator('#praxis-accept-terms').check();page.get_by_role('button',name='Accept and open Stamilevo: Living').click();page.locator('.becoming-launch').wait_for()
  page.locator('.becoming-launch').evaluate('(e)=>e.click()')
  page.evaluate("""()=>{const css=[...document.styleSheets].find(s=>s.href?.includes('styles.css'));for(const r of css.cssRules){if(r.media?.mediaText.includes('display-mode: standalone'))r.media.mediaText='all';}document.documentElement.style.setProperty('--praxis-safe-top','59px');document.documentElement.style.setProperty('--praxis-safe-bottom','34px');}""")
  def metrics():

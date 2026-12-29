@@ -12,7 +12,7 @@ with sync_playwright() as pw:
         page=ctx.new_page()
         page.add_init_script("try {localStorage.setItem('praxis_tour_seen_v1','1')}catch(e){}")
         goto_accepted(page, url)
-        page.get_by_role('heading',name='Praxis',exact=True).wait_for()
+        page.get_by_role('heading',name='Stamilevo: Living',exact=True).wait_for()
         page.evaluate("""()=>{HS.lists.Groceries.push({id:'test-keep',name:'Apples',quantity:'2 bags',done:false});if(!hsave())throw Error('fixture save failed');}""")
         raw=page.evaluate("localStorage.getItem('daywell_v4')")
         page.get_by_role('button',name='Settings',exact=True).click()
@@ -25,7 +25,7 @@ with sync_playwright() as pw:
         assert page.evaluate("""()=>HS.habits.length===5&&HS.lists['To-do'].length===5&&HS.lists.Events.length===5&&HS.lists.Groceries.length===5&&HS.lists.Notes.length===3&&HS.lists.Medicine.length===1""")
         assert page.evaluate("localStorage.getItem('daywell_v4')")==raw
         page.get_by_role('button',name='Exit demo',exact=True).click()
-        page.get_by_role('heading',name='Praxis',exact=True).wait_for()
+        page.get_by_role('heading',name='Stamilevo: Living',exact=True).wait_for()
         assert page.evaluate("localStorage.getItem('daywell_v4')")==raw
         page.reload()
         assert page.evaluate("localStorage.getItem('daywell_v4')")==raw

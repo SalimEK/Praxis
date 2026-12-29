@@ -36,7 +36,7 @@ with tempfile.TemporaryDirectory() as td,sync_playwright() as p:
   return page.evaluate("()=>{const s=getComputedStyle(document.documentElement);return [s.backgroundColor,s.backgroundImage,s.getPropertyValue('--ink').trim()]}")
  def standalone():
   page.evaluate("""()=>{const css=[...document.styleSheets].find(s=>s.href?.includes('styles.css'));for(const r of css.cssRules){if(r.media?.mediaText.includes('display-mode: standalone'))r.media.mediaText='all';}document.documentElement.style.setProperty('--praxis-safe-top','59px');document.documentElement.style.setProperty('--praxis-safe-bottom','34px');}""")
- page.goto(url);page.locator('#praxis-accept-terms').check();page.get_by_role('button',name='Accept and open Praxis').click();wait('window.__praxisStarted')
+ page.goto(url);page.locator('#praxis-accept-terms').check();page.get_by_role('button',name='Accept and open Stamilevo: Living').click();wait('window.__praxisStarted')
  wait("navigator.serviceWorker.getRegistration().then(r=>!!r?.active)")
  page.reload();wait('!!navigator.serviceWorker.controller && window.__praxisStarted')
  page.evaluate("()=>{const s=freshStore();s.becoming=bDemoData(bNow());s.habits=[{...newDraft(),id:'theme-fixture',name:'Theme fixture',type:'daily'}];if(!writeState(s,false))throw Error('fixture save failed');render()}")

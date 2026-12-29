@@ -28,7 +28,7 @@ with tempfile.TemporaryDirectory() as td,sync_playwright() as p:
  def click(s):page.locator(s).first.evaluate('(e)=>e.click()')
  def act(a,extra=''):click('[data-baction="'+a+'"]'+extra)
  def text(k):return page.locator('[data-baction="open-'+k+'"]').inner_text()
- page.goto(url);page.locator('#praxis-accept-terms').check();page.get_by_role('button',name='Accept and open Praxis').click();wait('window.__praxisStarted')
+ page.goto(url);page.locator('#praxis-accept-terms').check();page.get_by_role('button',name='Accept and open Stamilevo: Living').click();wait('window.__praxisStarted')
  wait("navigator.serviceWorker.getRegistration().then(r=>!!r?.active)");page.reload();wait('!!navigator.serviceWorker.controller&&window.__praxisStarted')
  page.evaluate("""()=>{const s=freshStore(),d=bNow();s.becoming=bDemoData(d);s.becoming.records.development[0].date=d;s.becoming.records.fitness[0].date=d;
   s.becoming.records.fitness.push({id:'today-plan',kind:'plan',title:'Push day',date:d,notes:'',defaultMinutes:45,rows:[{exercise:'Bench press',sets:3,reps:10,weight:30,repsMax:12,restSeconds:90}]});

@@ -10,7 +10,7 @@ url=f'http://127.0.0.1:{srv.server_port}/'
 with sync_playwright() as p:
  b=p.chromium.launch(executable_path=os.getenv('PRAXIS_TEST_CHROMIUM','/tmp/chromium'),args=['--no-sandbox','--disable-dev-shm-usage','--disable-gpu','--single-process'])
  ctx=b.new_context(**{**p.devices['iPhone 15 Pro Max'],'viewport':{'width':430,'height':932}});page=ctx.new_page();page.set_default_timeout(6000);errors=[];page.on('pageerror',lambda e:errors.append(str(e)));page.add_init_script("localStorage.setItem('praxis_tour_seen_v1','1')")
- page.goto(url);page.locator('#praxis-accept-terms').check();page.get_by_role('button',name='Accept and open Praxis').click();page.locator('.becoming-entry').wait_for()
+ page.goto(url);page.locator('#praxis-accept-terms').check();page.get_by_role('button',name='Accept and open Stamilevo: Living').click();page.locator('.becoming-entry').wait_for()
  raw=page.evaluate("localStorage.getItem('daywell_v4')")
  page.goto(url+'?demo=1');page.locator('.becoming-entry').wait_for()
  def click(s):page.locator(s).first.evaluate('(e)=>e.click()')

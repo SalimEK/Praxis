@@ -2995,7 +2995,7 @@ function privacySettings(){
     '<button type="button" class="settings-action" data-a="privacy-standard" aria-pressed="'+!privateLaunch+'">Standard</button>'+
     '<button type="button" class="settings-action" data-a="privacy-private" aria-pressed="'+privateLaunch+'">Private</button></div>'+
     '<p class="hp">Private hides personal details until you tap the eye on Home. Medicine always has its own Show button.</p>'+
-    '<div class="privacy-demo"><h4>Show someone Praxis</h4><p class="hp">Explore with sample data only. Demo changes aren’t saved.</p>'+
+    '<div class="privacy-demo"><h4>Show someone Stamilevo: Living</h4><p class="hp">Explore with sample data only. Demo changes aren’t saved.</p>'+
     '<button type="button" class="settings-action" data-a="privacy-demo">Start demo</button></div>'+
     (privacyMessage?'<p class="hp" role="alert">'+esc(privacyMessage)+'</p>':'')+'</div>'
 }
@@ -3094,7 +3094,7 @@ function home(){
   }
   var progressControl=privacyHidden?'<span class="cap home-private-progress" aria-label="Progress hidden"><b>···</b><span class="bar"></span></span>':
     '<span class="cap" title="Daily progress" aria-label="Daily progress '+p[0]+' of '+p[1]+'"><b>'+sectionChart+p[0]+'/'+p[1]+'</b><span class="bar"><i style="width:'+(p[1]?p[0]/p[1]*100:0)+'%"></i></span></span>';
-  return '<div class="hdr"><div class="home-brand"><img class="home-brand-mark" src="./assets/praxis-circle-mark.svg" width="42" height="42" alt=""><div><h1 class="home-wordmark">Praxis</h1><p class="tag home-tagline">Your life, in every tense.</p></div></div><div class="rt">'+(demoMode?'<button class="privacy-exit" type="button" data-demo-exit title="Exit demo">Exit demo</button>':'')+progressControl+(demoMode?'':privacyEye())+'<button class="ib" data-go="Settings" aria-label="Settings"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="praxis-cog-face" x1="0%" y1="0%" x2="36%" y2="100%"><stop offset="0%" stop-color="#fff"/><stop offset="34%" stop-color="#f7fbff"/><stop offset="54%" stop-color="#ccd9e7"/><stop offset="73%" stop-color="#9cb0c7"/><stop offset="100%" stop-color="#eef5ff"/></linearGradient><linearGradient id="praxis-cog-rim" x1="8%" y1="0%" x2="30%" y2="100%"><stop offset="0%" stop-color="#8295ad"/><stop offset="33%" stop-color="#b9c7d7"/><stop offset="100%" stop-color="#415875"/></linearGradient></defs><path d="M9.5 2.5h5l.5 2.7 1.5.9 2.6-.9 2.5 4.3-2.1 1.8v1.4l2.1 1.8-2.5 4.3-2.6-.9-1.5.9-.5 2.7h-5L9 18.8l-1.5-.9-2.6.9-2.5-4.3 2.1-1.8v-1.4L2.4 9.5l2.5-4.3 2.6.9L9 5.2z M15.4 12a3.4 3.4 0 1 0-6.8 0 3.4 3.4 0 1 0 6.8 0z" fill="#5b708b" stroke="#526984" stroke-width=".55" stroke-linejoin="round" fill-rule="evenodd" transform="translate(0 .75)"/><path d="M9.5 2.5h5l.5 2.7 1.5.9 2.6-.9 2.5 4.3-2.1 1.8v1.4l2.1 1.8-2.5 4.3-2.6-.9-1.5.9-.5 2.7h-5L9 18.8l-1.5-.9-2.6.9-2.5-4.3 2.1-1.8v-1.4L2.4 9.5l2.5-4.3 2.6.9L9 5.2z M15.4 12a3.4 3.4 0 1 0-6.8 0 3.4 3.4 0 1 0 6.8 0z" fill="url(#praxis-cog-face)" stroke="url(#praxis-cog-rim)" stroke-width=".72" stroke-linejoin="round" fill-rule="evenodd"/><path d="M9.9 3.1H14m-8.6 3 2.1.7m9.2 0 2.1-.7" stroke="#fff" stroke-width=".55" stroke-linecap="round" fill="none"/></svg></button></div></div>'+
+  return '<div class="hdr"><div class="home-brand"><img class="home-brand-mark" src="./assets/praxis-circle-mark.svg" width="42" height="42" alt=""><div><h1 class="home-wordmark"><span class="stamilevo-wordmark-prefix">Stamilevo:</span> <span class="stamilevo-wordmark-subbrand">Living</span></h1><p class="tag home-tagline">Your life, in every tense.</p></div></div><div class="rt">'+(demoMode?'<button class="privacy-exit" type="button" data-demo-exit title="Exit demo">Exit demo</button>':'')+progressControl+(demoMode?'':privacyEye())+'<button class="ib" data-go="Settings" aria-label="Settings"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="praxis-cog-face" x1="0%" y1="0%" x2="36%" y2="100%"><stop offset="0%" stop-color="#fff"/><stop offset="34%" stop-color="#f7fbff"/><stop offset="54%" stop-color="#ccd9e7"/><stop offset="73%" stop-color="#9cb0c7"/><stop offset="100%" stop-color="#eef5ff"/></linearGradient><linearGradient id="praxis-cog-rim" x1="8%" y1="0%" x2="30%" y2="100%"><stop offset="0%" stop-color="#8295ad"/><stop offset="33%" stop-color="#b9c7d7"/><stop offset="100%" stop-color="#415875"/></linearGradient></defs><path d="M9.5 2.5h5l.5 2.7 1.5.9 2.6-.9 2.5 4.3-2.1 1.8v1.4l2.1 1.8-2.5 4.3-2.6-.9-1.5.9-.5 2.7h-5L9 18.8l-1.5-.9-2.6.9-2.5-4.3 2.1-1.8v-1.4L2.4 9.5l2.5-4.3 2.6.9L9 5.2z M15.4 12a3.4 3.4 0 1 0-6.8 0 3.4 3.4 0 1 0 6.8 0z" fill="#5b708b" stroke="#526984" stroke-width=".55" stroke-linejoin="round" fill-rule="evenodd" transform="translate(0 .75)"/><path d="M9.5 2.5h5l.5 2.7 1.5.9 2.6-.9 2.5 4.3-2.1 1.8v1.4l2.1 1.8-2.5 4.3-2.6-.9-1.5.9-.5 2.7h-5L9 18.8l-1.5-.9-2.6.9-2.5-4.3 2.1-1.8v-1.4L2.4 9.5l2.5-4.3 2.6.9L9 5.2z M15.4 12a3.4 3.4 0 1 0-6.8 0 3.4 3.4 0 1 0 6.8 0z" fill="url(#praxis-cog-face)" stroke="url(#praxis-cog-rim)" stroke-width=".72" stroke-linejoin="round" fill-rule="evenodd"/><path d="M9.9 3.1H14m-8.6 3 2.1.7m9.2 0 2.1-.7" stroke="#fff" stroke-width=".55" stroke-linecap="round" fill="none"/></svg></button></div></div>'+
   dpanel()+
   '<div class="grid'+(privacyHidden?' grid-private':'')+'">'+['Habits','To-do','Events','Medicine'].map(function(k){return card(k,!privacyHidden&&(real(k)||isT))}).join('')+'</div>'+
   '<div class="home-card-spacer" aria-hidden="true"></div>'+wide('Groceries')+wide('Notes')}
@@ -3127,7 +3127,7 @@ function placeholder(k){
  if(k!=='Settings')return '<div class="ph"><h1>'+esc(k)+'</h1><button data-go="Home">Back to Home</button></div>';
  if(demoMode)return '<div class="sv settings-page">'+sectionHeader('Settings','Demo mode · Sample data only.')+settingsReturnButton()+
    '<div class="wc"><h3>Demo mode</h3><p class="hp">Personal data and backups aren’t available here.</p><button type="button" class="settings-action" data-demo-exit>Exit demo</button></div>'+praxisTourSettings()+'</div>';
- return '<div class="sv settings-page">'+sectionHeader('Settings','Your Praxis data and preferences.')+settingsReturnButton()+privacySettings()+praxisTourSettings()+'<div class="wc"><h3>Legal</h3><button type="button" class="settings-action" data-praxis-legal>Legal documents &amp; acceptance history</button></div><div class="wc praxis-update-settings" data-praxis-update-settings></div>'+
+ return '<div class="sv settings-page">'+sectionHeader('Settings','Your Stamilevo: Living data and preferences.')+settingsReturnButton()+privacySettings()+praxisTourSettings()+'<div class="wc"><h3>Legal</h3><button type="button" class="settings-action" data-praxis-legal>Legal documents &amp; acceptance history</button></div><div class="wc praxis-update-settings" data-praxis-update-settings></div>'+
    (privacyHidden?'<div class="wc"><p class="hp">Reveal on Home to access personal settings and backups.</p></div></div>':'<div class="wc">'+backupSettings()+'</div><div class="wc"><h3>Storage</h3>'+storageSettings()+'</div>'+lookupSettings()+calCleanupSettings()+'</div>')
 }
 function downloadFile(data,name){
@@ -3145,7 +3145,7 @@ function backupStatus(){
   try{stamp=localStorage.getItem(BK)||'';since=localStorage.getItem(BK+'-since')||''}catch(ignore){}
   var confirmed=Date.parse(stamp),when=Number.isFinite(confirmed)?confirmed:Date.parse(since),age=(Date.now()-when)/864e5;
   var label=Number.isFinite(confirmed)?'Last copy confirmed: '+new Date(confirmed).toLocaleDateString():'No safe copy confirmed yet.';
-  return {label:label,warning:age>=14?'Backup overdue (14 days or more). Save a fresh copy in Files.':age>=7?'Praxis hasn’t seen a confirmed backup in at least 7 days.':''}
+  return {label:label,warning:age>=14?'Backup overdue (14 days or more). Save a fresh copy in Files.':age>=7?'Stamilevo: Living hasn’t seen a confirmed backup in at least 7 days.':''}
 }
 function backupNotice(){
   if(privacyHidden||demoMode)return '';
@@ -3158,7 +3158,7 @@ function backupNotice(){
   return '<p class="hp" role="status">'+esc(status.warning)+' <button class="ib" data-go="Settings">Backup settings</button></p>'
 }
 function exportBackup(){
-  if(hbad){alert('Praxis data is in recovery mode. Save the unreadable data instead.');return}
+  if(hbad){alert('Stamilevo: Living data is in recovery mode. Save the unreadable data instead.');return}
   var now=new Date().toISOString(),p={app:BACKUP_APP,schemaVersion:4,createdAt:now,data:HS};
   try{
     validState(HS);downloadFile(p,'praxis-backup-'+now.slice(0,10)+'.json');pendingBackup=now;try{localStorage.setItem(BK+'-pending',now)}catch(ignore){}render()
@@ -3166,8 +3166,8 @@ function exportBackup(){
 }
 function confirmBackupCopy(){
   if(!pendingBackup)return;
-  if(!confirm('Have you opened Files and checked that your Praxis JSON copy is present in a private folder, such as iCloud Drive?'))return;
-  try{localStorage.setItem(BK,pendingBackup);pendingBackup='';localStorage.removeItem(BK+'-pending');render()}catch(e){alert('The copy may be safe, but Praxis could not save the confirmation on this device.')}
+  if(!confirm('Have you opened Files and checked that your Stamilevo: Living JSON copy is present in a private folder, such as iCloud Drive?'))return;
+  try{localStorage.setItem(BK,pendingBackup);pendingBackup='';localStorage.removeItem(BK+'-pending');render()}catch(e){alert('The copy may be safe, but Stamilevo: Living could not save the confirmation on this device.')}
 }
 function recoveryDownload(previous){
   try{
@@ -3211,7 +3211,7 @@ function restoreBackup(file){
       var growthCount=Object.values(incoming.becoming.records).reduce(function(n,list){return n+list.length},0);
       details+=' Becoming will be replaced with '+growthCount+' growth records and '+incoming.becoming.journeys.length+' journeys from this backup.';
     }
-    if(!confirm('Replace the records on this device with '+count+' records from the backup? Praxis will keep a local copy of the prior data when available.'+details))return;
+    if(!confirm('Replace the records on this device with '+count+' records from the backup? Stamilevo: Living will keep a local copy of the prior data when available.'+details))return;
     if(!writeState(incoming,true)){alert(storageIssue);render();return}
     try{localStorage.removeItem(BK);localStorage.removeItem(BK+'-since');localStorage.removeItem(BK+'-pending')}catch(ignore){}
     noteBackupSince();pendingBackup='';view='home';render();alert('Backup restored. Export a fresh copy and verify it in Files.')
@@ -3222,7 +3222,7 @@ function backupSettings(){
   var s=backupStatus(),snapshot=false;
   try{snapshot=localStorage.getItem(PK)!==null}catch(ignore){}
   return '<h3>Backup &amp; restore</h3><p class="hp settings-backup-status" role="status">'+esc(s.label)+'</p>'+(s.warning?'<p class="hp">'+esc(s.warning)+'</p>':'')+
-    '<p class="hp">Export a JSON backup, then open it in Files to verify it was saved. Keep it in a private folder, such as iCloud Drive. Praxis cannot save or verify that copy for you. The file is not encrypted.</p>'+
+    '<p class="hp">Export a JSON backup, then open it in Files to verify it was saved. Keep it in a private folder, such as iCloud Drive. Stamilevo: Living cannot save or verify that copy for you. The file is not encrypted.</p>'+
     '<div class="settings-actions">'+
     (hbad?'<button type="button" class="settings-action settings-action-primary" data-a="raw-recovery">Save unreadable data</button>':'<button type="button" class="settings-action settings-action-primary" data-a="export">Export JSON backup</button>')+
     (pendingBackup?'<button type="button" class="settings-action" data-a="confirm-copy">I verified my copy in Files</button>':'')+
@@ -3391,7 +3391,7 @@ function lookupSettings(){
 }
 function lookupPage(){
   if(privacyHidden)return '<div class="sv settings-page">'+sectionHeader('Custom lists','Reveal on Home to manage personal choices.')+'<button class="bk" data-go="Settings">‹ Back</button></div>';
-  return '<div class="sv settings-page lookup-page">'+sectionHeader('Custom lists','Manage dropdown choices throughout Praxis.')+
+  return '<div class="sv settings-page lookup-page">'+sectionHeader('Custom lists','Manage dropdown choices throughout Stamilevo: Living.')+
     '<button class="bk lookup-back" type="button" data-go="Settings">‹ Back</button><div class="wc lookup-settings"><p class="hp">Built-in choices are protected. Rename, merge or delete your own choices without deleting any records.</p>'+lookupKinds().map(lookupManager).join('')+'</div></div>'
 }
 document.addEventListener?.('click',function(e){
@@ -3588,7 +3588,7 @@ function render(){
   if(view==='home')refreshHomeOverflow();
   else document.querySelectorAll('.list, .home-tail').forEach(upd);
   document.querySelector?.('meta[name=theme-color]')?.setAttribute?.('content',view==='Becoming'||settingsReturnBecoming&&['Settings','Custom lists'].includes(view)?'#fbf6ed':view==='home'?'#c9dfff':'#dceaff');
-  document.title=view==='home'?'Praxis':'Praxis · '+(listEditorOpen?listEditorTitle(view):sectionTitle(view))}
+  document.title=view==='home'?'Stamilevo: Living':'Stamilevo: Living · '+(listEditorOpen?listEditorTitle(view):sectionTitle(view))}
 function renderAtTop(){
   var currentView=view,currentStep=wst,active=document.activeElement;
   if(active&&typeof active.blur==='function')active.blur();
@@ -3642,11 +3642,11 @@ function failWrite(message){
 }
 function writeState(candidate,allowRecovery){
   if(demoMode){if(allowRecovery)return false;validState(candidate);HS=candidate;return true}
-  if(hbad&&!allowRecovery)return failWrite('Praxis is in recovery mode. Restore a valid backup before making edits.');
+  if(hbad&&!allowRecovery)return failWrite('Stamilevo: Living is in recovery mode. Restore a valid backup before making edits.');
   try{
     validState(candidate);
     var next=JSON.stringify(candidate),before=localStorage.getItem(SK);
-    if(before!==committedRaw)return failWrite('Praxis data changed in another window. Reopen the app before editing.');
+    if(before!==committedRaw)return failWrite('Stamilevo: Living data changed in another window. Reopen the app before editing.');
     if(allowRecovery&&before!==null){
       // If the snapshot cannot fit, do not replace the primary record.
       var previous=localStorage.getItem(PK),snapshot=JSON.stringify({raw:before,createdAt:new Date().toISOString()});
@@ -3674,7 +3674,7 @@ function loadPraxis(){
       var converted=validState(migrateLegacy(JSON.parse(legacy),version));
       if(!writeState(converted,false))hbad=true;else recoveryRaw=null
     }
-  }catch(e){hbad=true;storageIssue='Existing Praxis data could not be read. Preserve it in Settings before restoring a backup.'}
+  }catch(e){hbad=true;storageIssue='Existing Stamilevo: Living data could not be read. Preserve it in Settings before restoring a backup.'}
 }
 var REVIEW_FIELDS=['worked','blocked','change','focus','action'];
 /* Calendar reminders: export separate recurring copies, never claim a native sync.
@@ -3748,7 +3748,7 @@ function validState(d) {
   })}
   function integer(x,a,b){return Number.isInteger(x)&&x>=a&&x<=b}
   function days(xs){return Array.isArray(xs)&&xs.every(function(x){return integer(x,0,6)})}
-  if(!validObject(d)||d.v!==1||!Array.isArray(d.habits)||!Array.isArray(d.cats)||!d.cats.every(function(x){return typeof x==='string'})||!validObject(d.log)||!validObject(d.lists))throw Error('Backup does not contain a complete Praxis data structure.');
+  if(!validObject(d)||d.v!==1||!Array.isArray(d.habits)||!Array.isArray(d.cats)||!d.cats.every(function(x){return typeof x==='string'})||!validObject(d.log)||!validObject(d.lists))throw Error('Backup does not contain a complete Stamilevo: Living data structure.');
   if(!validEventCategories(d.eventCustomCategories))throw Error('Backup contains invalid event categories.');
   var allowedEventCategories=EVENT_CATEGORIES.concat(d.eventCustomCategories||[]);
   var ok=uniqueIds(d.habits,function(x){
@@ -3763,14 +3763,14 @@ function validState(d) {
       return validDay(day)&&Array.isArray(xs)&&xs.every(function(x){return ['skip','x','done'].includes(x)||slots.includes(x)})
     })
   });
-  if(!ok||!validPurchaseTypes(d.purchaseCustomTypes)||!validTodoCategories(d.taskCategories)||!noteOptionsValid(d.noteCategories,noteDefaultCategories())||!validCalendarLinks(d.calendarLinks)||(d.reviews!==undefined&&!validReviews(d.reviews))||(d.becoming!==undefined&&!validBecoming(d.becoming)))throw Error('Backup contains invalid Praxis records. Existing data was not replaced.');
+  if(!ok||!validPurchaseTypes(d.purchaseCustomTypes)||!validTodoCategories(d.taskCategories)||!noteOptionsValid(d.noteCategories,noteDefaultCategories())||!validCalendarLinks(d.calendarLinks)||(d.reviews!==undefined&&!validReviews(d.reviews))||(d.becoming!==undefined&&!validBecoming(d.becoming)))throw Error('Backup contains invalid Stamilevo: Living records. Existing data was not replaced.');
   return d
 }
 function prepareBackup(p){
-  if(!validObject(p)||p.app!==BACKUP_APP||!validObject(p.data))throw Error('Not a Praxis backup.');
+  if(!validObject(p)||p.app!==BACKUP_APP||!validObject(p.data))throw Error('Not a Stamilevo: Living backup.');
   if(p.schemaVersion===4)return validState(p.data);
   if(p.schemaVersion===3||p.schemaVersion===2)return validState(migrateLegacy(p.data,p.schemaVersion));
-  throw Error('Unsupported Praxis backup version.')
+  throw Error('Unsupported Stamilevo: Living backup version.')
 }
 function freshStore(){
   var lists={};
@@ -4761,7 +4761,7 @@ async function openCalendarPayload(file,k,commit){
     if(view!==k||listEditorOpen||privacyHidden||demoMode||!commit()){await cache.delete(url.href);return}
     location.href=url.href
   }catch(e){
-    calendarStatusSection=k;calendarStatus='Calendar could not open. Your Praxis data is saved. Reopen Praxis online and retry the Calendar reminder.';
+    calendarStatusSection=k;calendarStatus='Calendar could not open. Your Stamilevo: Living data is saved. Reopen Stamilevo: Living online and retry the Calendar reminder.';
     if(view===k&&!listEditorOpen&&!privacyHidden)render()
   }
 }
@@ -4837,12 +4837,12 @@ function calMedicineSchedule(x){
       for(var m=phase;m<1440;m+=step)times.push(medClock(m));
       return times.map(function(t,i){
         var first=calFirst(start,end,function(d,key){return medSlotsForDate(p,key).some(function(slot){return slot.time===t})});
-        return first?calSpec('medicine-'+x.id+'-'+i,'Praxis · Medicine reminder',first,t,'FREQ=DAILY',end,x.calendarReminder):null
+        return first?calSpec('medicine-'+x.id+'-'+i,'Stamilevo: Living · Medicine reminder',first,t,'FREQ=DAILY',end,x.calendarReminder):null
       }).filter(Boolean)
     }
     var firstHour=calFirst(start,end,function(d,key){return medDue(p,key)&&key>=start});
     if(!firstHour)return [];
-    return [calSpec('medicine-'+x.id+'-0','Praxis · Medicine reminder',firstHour,medSlotsForDate(p,firstHour)[0].time,'FREQ=HOURLY;INTERVAL='+p.every,end,x.calendarReminder)]
+    return [calSpec('medicine-'+x.id+'-0','Stamilevo: Living · Medicine reminder',firstHour,medSlotsForDate(p,firstHour)[0].time,'FREQ=HOURLY;INTERVAL='+p.every,end,x.calendarReminder)]
   }
   if(p.kind==='daily')rule='FREQ=DAILY';
   else if(p.kind==='weekdays')rule='FREQ=WEEKLY;'+calDayRule(p.days.map(function(d){return (d+1)%7}))+';WKST=MO';
@@ -4853,7 +4853,7 @@ function calMedicineSchedule(x){
   if(new Set(times).size!==times.length)throw Error('Choose different reminder times for each dose.');
   var first=calFirst(start,end,function(d,key){return medDue(p,key)});
   if(!first)return [];
-  return times.map(function(t,i){return calSpec('medicine-'+x.id+'-'+i,'Praxis · Medicine reminder',first,t,rule,end,x.calendarReminder)})
+  return times.map(function(t,i){return calSpec('medicine-'+x.id+'-'+i,'Stamilevo: Living · Medicine reminder',first,t,rule,end,x.calendarReminder)})
 }
 function calEventSchedule(x){
   if(!x||!validDay(x.date)||/^cancell?ed$/i.test(x.status||''))return [];
@@ -4873,7 +4873,7 @@ function calEventSchedule(x){
   Object.entries(o.exceptions||{}).forEach(function(e){
     if(!e[1].cancelled)out.push(spec(x.id+'-occ-'+e[0],e[1],e[1].date,'',''))
   });
-  if(out.length>12)throw Error('Calendar export supports up to 11 individually edited occurrences per repeating event. Keep the other changes in Praxis or split the series.');
+  if(out.length>12)throw Error('Calendar export supports up to 11 individually edited occurrences per repeating event. Keep the other changes in Stamilevo: Living or split the series.');
   return out
 }
 function calSpecs(k,x){
@@ -4981,7 +4981,7 @@ async function calAdvance(job){
   var l=calFind(job.section,job.id);if(!l||calendarBusy)return;
   var removing=l.removing,s=removing?l.copies[0]:l.pending[0];if(!s)return;
   calendarBusy=true;
-  // After leaving Praxis we cannot verify what was added, removed or cancelled.
+  // After leaving Stamilevo: Living we cannot verify what was added, removed or cancelled.
   // Keep an exact copy of the UID for later reopening, and require an explicit
   // user confirmation before dropping an old UID from the removal queue.
   try{await openCalendarPayload(calFile(s),job.section,function(){
@@ -5061,7 +5061,7 @@ function calMedFields(x){
   return '<label for="med-cal-alert">Reminder</label><select id="med-cal-alert">'+calOptions(x.calendarReminder||'')+'</select>'+
     (x.calendarReminder?((['weekly','monthly'].includes(x.kind)?x.slots.slice(0,1):x.slots).map(function(s,i){
       return s.when==='exact'?'':'<label for="med-cal-time-'+i+'">Dose '+(i+1)+' · Calendar time</label><input type="time" id="med-cal-time-'+i+'" value="'+esc(x.calendarTimes?.[i]||'')+'">'
-    }).join('')+'<p class="hp">Calendar alerts use a private title (“Praxis · Medicine reminder”), without a medicine name or dose. Choose the times prescribed for you, then confirm each Calendar copy.</p>'):'')
+    }).join('')+'<p class="hp">Calendar alerts use a private title (“Stamilevo: Living · Medicine reminder”), without a medicine name or dose. Choose the times prescribed for you, then confirm each Calendar copy.</p>'):'')
 }
 
 
@@ -5081,7 +5081,7 @@ function listEditor(k){
     (k==='Notes'||k==='To-do'?'<label for="gb">Details</label><textarea id="gb" rows="3">'+esc(x.body||'')+'</textarea>':'')+
     '</div><p id="list-editor-error" role="alert" class="ms" hidden></p><div class="list-editor-actions">'+
     '<button type="button" class="bk" data-a="gx">‹ Back</button><button type="submit" class="add" data-a="ga" data-i="'+esc(k)+'">'+(editing?'Save changes':'Save '+LIST_ITEM_KIND[k])+'</button></div>'+
-    (k==='Events'&&!demoMode&&x.status!=='cancelled'?'<button type="submit" class="add calendar-add" data-calendar-add>'+(editing&&(calFind(k,x.id)||!x.calendarKnown)?'Save &amp; Update Calendar':'Save &amp; Add to Calendar')+'</button><p class="event-hint calendar-copy-hint">When editing, remove the old entry in Apple Calendar, then add its replacement. For a repeating event this replaces the Calendar series and any individually changed dates; Praxis cannot verify Apple Calendar changes.</p>':'')+'</form></div>'
+    (k==='Events'&&!demoMode&&x.status!=='cancelled'?'<button type="submit" class="add calendar-add" data-calendar-add>'+(editing&&(calFind(k,x.id)||!x.calendarKnown)?'Save &amp; Update Calendar':'Save &amp; Add to Calendar')+'</button><p class="event-hint calendar-copy-hint">When editing, remove the old entry in Apple Calendar, then add its replacement. For a repeating event this replaces the Calendar series and any individually changed dates; Stamilevo: Living cannot verify Apple Calendar changes.</p>':'')+'</form></div>'
 }
 function focusListScreen(id){
   var target=document.getElementById(id);
@@ -5467,7 +5467,7 @@ function medChangeLife(x,action){
     if(last&&!last.end)last.end=now;
     updated.status='active';
   }else{
-    if(!confirm((action==='archive'?'Discontinue':'Pause')+' this medication in Praxis? Its existing history will be kept.'))return;
+    if(!confirm((action==='archive'?'Discontinue':'Pause')+' this medication in Stamilevo: Living? Its existing history will be kept.'))return;
     if(!last||last.end)periods.push({start:now,end:''});
     updated.status=action==='archive'?'archived':'inactive'
   }
@@ -5506,12 +5506,12 @@ function medPDF(title,lines,subtitle,accent){
     canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;ctx=canvas.getContext('2d');
     ctx.fillStyle='#ffffff';ctx.fillRect(0,0,W,H);
     ctx.fillStyle=accent||'#9f4265';ctx.fillRect(margin,54,W-margin*2,5);
-    ctx.font='bold 37px system-ui, sans-serif';ctx.fillStyle='#18243e';ctx.fillText('Praxis · '+title,margin,110);
+    ctx.font='bold 37px system-ui, sans-serif';ctx.fillStyle='#18243e';ctx.fillText('Stamilevo: Living · '+title,margin,110);
     ctx.font='21px system-ui, sans-serif';ctx.fillStyle='#53627a';ctx.fillText((subtitle||'Private medication records')+' · '+new Date().toLocaleDateString('en-GB'),margin,148);
     y=195;page++
   }
   function finish(){
-    ctx.font='18px system-ui, sans-serif';ctx.fillStyle='#53627a';ctx.fillText('Praxis  |  '+page,margin,H-45);
+    ctx.font='18px system-ui, sans-serif';ctx.fillStyle='#53627a';ctx.fillText('Stamilevo: Living  |  '+page,margin,H-45);
     var raw=atob(canvas.toDataURL('image/jpeg',.88).split(',')[1]);pages.push(Uint8Array.from(raw,function(c){return c.charCodeAt(0)}))
   }
   function wrap(text,max){
@@ -5576,7 +5576,7 @@ function medReportLines(history){
 function medExportPDF(history){
   if(privacyHidden||hbad)return;
   try{
-    var blob=medPDF(history?'Dose history':'Medication list',medReportLines(history)),name='Praxis-'+(history?'Dose-History':'Medication-List')+'-'+dk(new Date())+'.pdf';
+    var blob=medPDF(history?'Dose history':'Medication list',medReportLines(history)),name='Stamilevo-Living-'+(history?'Dose-History':'Medication-List')+'-'+dk(new Date())+'.pdf';
     var file=typeof File==='function'?new File([blob],name,{type:'application/pdf'}):null;
     function download(){var u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},60000)}
     if(file&&navigator.canShare?.({files:[file]})){navigator.share({files:[file],title:name}).catch(function(e){if(e.name!=='AbortError')download()})}else download()
@@ -5618,7 +5618,7 @@ function medEditor(){
   }).join('')+'</div>':'';
   var monthly=x.kind==='monthly'?'<label for="med-month-day">Day of the month</label><select id="med-month-day" required><option value="">Choose the calendar date</option>'+
     Array.from({length:31},function(_,i){var day=i+1;return '<option value="'+day+'"'+(day===x.monthDay?' selected':'')+'>'+day+'</option>'}).join('')+'</select>'+
-    '<p class="hp">If a month doesn’t have that date, Praxis won’t move or schedule a dose for that month.</p>':'';
+    '<p class="hp">If a month doesn’t have that date, Stamilevo: Living won’t move or schedule a dose for that month.</p>':'';
   var count=!single?'<label for="med-count">Doses per scheduled day</label><select id="med-count">'+Array.from({length:12},function(_,i){return '<option'+(i+1===x.slots.length?' selected':'')+'>'+(i+1)+'</option>'}).join('')+'</select>':'';
   var selection=first?'<label for="gn">Medication name</label><input id="gn" maxlength="80" required value="'+esc(x.name)+'">'+
     '<label for="gq">'+(legacy?'Existing dose / frequency':'Amount per dose')+'</label><input id="gq" maxlength="160" placeholder="'+(legacy?'':'As prescribed')+'" value="'+esc(x.dose)+'">'+
@@ -5844,7 +5844,7 @@ function reviewAct(a){
 /* Guided tour: local preference only, independent of personal record storage. */
 var praxisTourKey='praxis_tour_seen_v1',praxisTourIndex=-1,praxisTourReturn='home',praxisTourLayer=null,praxisTourSessionSeen=false;
 var PRAXIS_TOUR=[
- {title:'Welcome to Praxis',text:'Your life, in every tense. Use Home to see what matters on any day, switch dates and check your daily progress.',target:'.home-brand',tone:'#638dc7'},
+ {title:'Welcome to Stamilevo: Living',text:'Your life, in every tense. Use Home to see what matters on any day, switch dates and check your daily progress.',target:'.home-brand',tone:'#638dc7'},
  {title:'Habits',text:'Build routines on your own schedule. Track each check-off, see today’s progress, and plan your next habit day.',target:'.grid > .card:nth-child(1)',tone:'var(--home-habits-accent,#6297df)'},
  {title:'To-do',text:'Keep tasks and deadlines in one place. Organize priorities, recurring commitments, and the steps needed to finish them.',target:'.grid > .card:nth-child(2)',tone:'var(--home-todo-accent,#9272dc)'},
  {title:'Events',text:'Plan appointments, occasions and repeating events. See what’s coming, and add reminders to Apple Calendar when you choose.',target:'.grid > .card:nth-child(3)',tone:'var(--home-events-accent,#dea17e)'},
@@ -5854,7 +5854,7 @@ var PRAXIS_TOUR=[
  {title:'Privacy & backups',text:'Your records stay on this device. Use the eye to hide personal details, Demo to show sample data, and Settings to export a backup or revisit this tour.',target:'.rt',tone:'#7393bc'}
 ];
 function praxisTourSettings(){
- return '<div class="wc tour-settings"><h3>Getting started</h3><p class="hp">Explore the sections and features of Praxis again.</p><button type="button" class="settings-action" data-praxis-tour="start">App tour</button></div>'
+ return '<div class="wc tour-settings"><h3>Getting started</h3><p class="hp">Explore the sections and features of Stamilevo: Living again.</p><button type="button" class="settings-action" data-praxis-tour="start">App tour</button></div>'
 }
 function praxisTourPosition(scroll){
   if(!praxisTourLayer||praxisTourIndex<0)return;
@@ -6193,7 +6193,7 @@ function noteCsvCell(v,numeric){
 }
 function noteExport(x,csv){
   if(privacyHidden||hbad)return;
-  var name='Praxis-'+x.name.replace(/[^a-z0-9]+/gi,'-').slice(0,60)+'-'+dk(new Date());
+  var name='Stamilevo-Living-'+x.name.replace(/[^a-z0-9]+/gi,'-').slice(0,60)+'-'+dk(new Date());
   try{
     if(csv){var fields=noteFields(x),lines=[fields.map(function(f){return noteCsvCell(f.name,false)}).join(',')].concat(noteRowItems(x).map(function(r){return fields.map(function(f){return noteCsvCell(noteFieldValueText(r.values[f.id],f),['number','currency'].includes(f.type))}).join(',')}));
       noteDownload(new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}),name+'.csv');return}

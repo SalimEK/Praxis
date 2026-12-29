@@ -36,7 +36,7 @@ function boot(store, { changed=false, blocked=false } = {}) {
   if(changed)window.PraxisLegalTexts.fingerprint='new-version-fixture';
   vm.runInContext(read('legal.js'),env);
   const accept=()=>{const panel=app.children[0];const label=panel.children.find(x=>x.tag==='label');
-    const button=panel.children.find(x=>x.textContent==='Accept and open Praxis');assert.equal(button.disabled,true);
+    const button=panel.children.find(x=>x.textContent==='Accept and open Stamilevo: Living');assert.equal(button.disabled,true);
     button.click();assert.equal(body.children.length,0);assert.equal(button.disabled,true);
     label.children[0].checked=true;label.children[0].events.change();assert.equal(button.disabled,false);button.click();};
   return {operations,downloads,app,body,listeners,accept,window};

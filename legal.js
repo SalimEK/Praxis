@@ -38,13 +38,13 @@ const PraxisLegalPreview={"sha256":"bf99edec435a825f94bed960946d8d110ef38d9ac91d
     if (began) return;
     began = true;
     window.__praxisWaitingForAcceptance = false;
-    mount.replaceChildren(el('p', 'Starting Praxis…'));
+    mount.replaceChildren(el('p', 'Starting Stamilevo: Living…'));
     const script = el('script');
     script.id = 'praxis-app-script';
     script.src = entry.dataset.appSrc;
     document.body.append(script);
     setTimeout(() => {
-      if (!window.__praxisStarted) mount.replaceChildren(el('h1','Praxis could not start'),el('p','Reopen Praxis without clearing browser data.'));
+      if (!window.__praxisStarted) mount.replaceChildren(el('h1','Stamilevo: Living could not start'),el('p','Reopen Stamilevo: Living without clearing browser data.'));
     },12000);
   }
   // The original PDF is represented by exact rendered page images in a modal.
@@ -52,7 +52,7 @@ const PraxisLegalPreview={"sha256":"bf99edec435a825f94bed960946d8d110ef38d9ac91d
   const pdfPath='./assets/Praxis-Legal-Package.pdf';
   function openLegalPDF(parent, opener) {
     const dialog=el('dialog');dialog.className='praxis-legal praxis-pdf-reader';
-    dialog.setAttribute('aria-label','Praxis legal package PDF');
+    dialog.setAttribute('aria-label','Stamilevo: Living legal package PDF');
     const header=el('header');const title=el('h2','Legal package (PDF)');
     const close=el('button','Close PDF');close.type='button';
     close.addEventListener('click',()=>dialog.close());
@@ -68,7 +68,7 @@ const PraxisLegalPreview={"sha256":"bf99edec435a825f94bed960946d8d110ef38d9ac91d
     const pages=PraxisLegalPreview.pages;
     let page=0,expanded=false,file=null,alive=true;
     function draw(){
-      sheet.src=pages[page];sheet.alt='Praxis legal package page '+(page+1)+' of '+pages.length+'. The same user-facing terms are available as text on the legal screen.';
+      sheet.src=pages[page];sheet.alt='Stamilevo: Living legal package page '+(page+1)+' of '+pages.length+'. The same user-facing terms are available as text on the legal screen.';
       pageCount.textContent=(page+1)+' / '+pages.length;
       previous.disabled=page===0;next.disabled=page===pages.length-1;
       scroll.scrollTop=0;scroll.scrollLeft=0;
@@ -87,12 +87,12 @@ const PraxisLegalPreview={"sha256":"bf99edec435a825f94bed960946d8d110ef38d9ac91d
       if(!file)return;
       try {
         if(navigator.share&&navigator.canShare?.({files:[file]})){
-          await navigator.share({files:[file],title:'Praxis Legal Package'});return;
+          await navigator.share({files:[file],title:'Stamilevo: Living Legal Package'});return;
         }
         // iOS Home Screen apps without native file sharing must not navigate
         // to a PDF or a blob URL, which can leave no way back.
         if(navigator.standalone===true||(matchMedia('(display-mode: standalone)').matches&&/iPhone|iPad|iPod/.test(navigator.userAgent))){
-          status.textContent='To save the original PDF, open the Praxis website in Safari. You can close this reader to return here.';return;
+          status.textContent='To save the original PDF, open the Stamilevo: Living website in Safari. You can close this reader to return here.';return;
         }
         const url=URL.createObjectURL(file),link=el('a');
         link.href=url;link.download=file.name;
@@ -148,18 +148,18 @@ const PraxisLegalPreview={"sha256":"bf99edec435a825f94bed960946d8d110ef38d9ac91d
   function display(required) {
     const panel = el(required ? 'main' : 'dialog');
     panel.className = 'praxis-legal praxis-legal-page';
-    const title = el('h1', required ? 'Review the Praxis terms' : 'Legal documents & acceptance history');
+    const title = el('h1', required ? 'Review the Stamilevo: Living terms' : 'Legal documents & acceptance history');
     title.id = 'praxis-legal-title'; panel.setAttribute('aria-labelledby',title.id);
     const brand=el('header');brand.className='praxis-legal-brand';
     const logo=el('img');logo.src='./assets/praxis-circle-mark.svg';logo.alt='';
-    const branding=el('div');branding.append(el('strong','Praxis'),el('p','Your life, in every tense.'));
+    const branding=el('div');branding.append(el('strong','Stamilevo: Living'),el('p','Your life, in every tense.'));
     brand.append(logo,branding);panel.append(brand);
     const heading=el('div');heading.className='praxis-legal-heading';heading.append(title);
     if(!required){
       const close=el('button','Close');close.type='button';close.addEventListener('click',()=>panel.close());heading.append(close);
     }
     panel.append(heading,el('p','Version ' + bundle.version + ' · Effective ' + bundle.effectiveDate + ' · © Salim El Khoury'),
-      el('p','Your acceptance history stays in this browser. It is not uploaded or included with your app records.'));
+      el('p','Stamilevo: Living is the new name of Praxis. The existing legal terms and your acceptance history are unchanged.'), el('p','Your acceptance history stays in this browser. It is not uploaded or included with your app records.'));
     if (required && read().length) panel.append(el('p','The legal documents have changed. Please review and accept the current version.'));
     const pdf = el('button','Open legal package (PDF)');
     pdf.type='button';pdf.addEventListener('click',()=>openLegalPDF(panel,pdf));
@@ -187,11 +187,11 @@ const PraxisLegalPreview={"sha256":"bf99edec435a825f94bed960946d8d110ef38d9ac91d
     panel.append(jump);
     bundle.documents.forEach(doc=>panel.append(renderLegalDocument(doc)));
     const existing=hasRecoveryData();
-    panel.append(el('p',existing?'If you do not agree, close Praxis. Your existing records and backup files are not deleted or changed.':'If you do not agree, close Praxis.'));
+    panel.append(el('p',existing?'If you do not agree, close Stamilevo: Living. Your existing records and backup files are not deleted or changed.':'If you do not agree, close Stamilevo: Living.'));
     const label = el('label');
     const check = el('input'); check.type='checkbox'; check.id='praxis-accept-terms';
     label.append(check,el('span','I have read and agree to the End User License Agreement and acknowledge the Privacy Notice, IP and Brand Notice, and Third-Party Notices.'));
-    const accept = el('button','Accept and open Praxis'); accept.type='button'; accept.disabled=true;
+    const accept = el('button','Accept and open Stamilevo: Living'); accept.type='button'; accept.disabled=true;
     const status = el('p'); status.setAttribute('role','status');
     check.addEventListener('change',() => { accept.disabled=!check.checked; });
     accept.addEventListener('click',() => {
@@ -202,7 +202,7 @@ const PraxisLegalPreview={"sha256":"bf99edec435a825f94bed960946d8d110ef38d9ac91d
         localStorage.setItem(key,JSON.stringify([...previous,receipt]));
         if (!isCurrent(read().at(-1))) throw Error('Receipt unavailable');
       } catch (_) {
-        status.textContent='Praxis could not save your acceptance on this device. Check browser storage and try again.'; return;
+        status.textContent='Stamilevo: Living could not save your acceptance on this device. Check browser storage and try again.'; return;
       }
       start();
     });
@@ -224,16 +224,16 @@ const PraxisLegalPreview={"sha256":"bf99edec435a825f94bed960946d8d110ef38d9ac91d
           return;
         }
         status.textContent='No saved records were found in this browser.';
-      } catch (_) { status.textContent='Praxis could not read or download saved data from this browser.'; }
+      } catch (_) { status.textContent='Stamilevo: Living could not read or download saved data from this browser.'; }
     });
     if (existing && !new URLSearchParams(location.search).has('demo')) {
-      panel.append(recover,el('p','This recovery copy is not validated and can contain private records. Praxis only reads them when you request the download.'));
+      panel.append(recover,el('p','This recovery copy is not validated and can contain private records. Stamilevo: Living only reads them when you request the download.'));
     }
     panel.append(label,accept,status);
     mount.replaceChildren(panel);
   }
   if (!bundle?.fingerprint || !bundle.documents?.length) {
-    mount.replaceChildren(el('h1','Legal documents could not load'),el('p','Reopen Praxis online once. Do not clear browser data.'));
+    mount.replaceChildren(el('h1','Legal documents could not load'),el('p','Reopen Stamilevo: Living online once. Do not clear browser data.'));
     window.__praxisWaitingForAcceptance = true;
     return;
   }
@@ -246,7 +246,7 @@ const PraxisLegalPreview={"sha256":"bf99edec435a825f94bed960946d8d110ef38d9ac91d
 
 // Release updates. No storage or personal records are read or modified here.
 // Detection stages a complete new worker cache; activation is always user initiated
-// while a Praxis window remains open.
+// while a Stamilevo: Living window remains open.
 (() => {
   'use strict';
   if(typeof document.querySelector!=='function'||typeof window.addEventListener!=='function')return;
@@ -260,7 +260,7 @@ const PraxisLegalPreview={"sha256":"bf99edec435a825f94bed960946d8d110ef38d9ac91d
     if(text) node.textContent = text;
     return node;
   };
-  const safe = () => typeof praxisUpdateBlockReason === 'function' ? praxisUpdateBlockReason() : 'Wait for Praxis to finish starting.';
+  const safe = () => typeof praxisUpdateBlockReason === 'function' ? praxisUpdateBlockReason() : 'Wait for Stamilevo: Living to finish starting.';
   const ready = () => !!(sw?.controller && reg?.waiting) || readyReload;
   const label = () => readyReload ? 'Restart to finish update' : 'Update now';
   function syncPanel(panel) {
@@ -273,7 +273,7 @@ const PraxisLegalPreview={"sha256":"bf99edec435a825f94bed960946d8d110ef38d9ac91d
     const check=el('button',checking?'Checking…':'Check for updates');
     check.type='button';check.className='settings-action';check.disabled=checking||applying||!sw;
     check.dataset.praxisCheckUpdate='1';
-    const state=el('p',status || (ready()?'A newer version is ready.':'Praxis checks when opened online.'));
+    const state=el('p',status || (ready()?'A newer version is ready.':'Stamilevo: Living checks when opened online.'));
     state.className='hp';state.setAttribute('role','status');
     panel.replaceChildren(head,buildLine,check,state);
     if(ready()) {
@@ -343,7 +343,7 @@ const PraxisLegalPreview={"sha256":"bf99edec435a825f94bed960946d8d110ef38d9ac91d
       if(reg.installing){observeWorker(reg.installing);status='Preparing the new version…';return;}
       if(reg.waiting&&sw.controller)status='A new version is ready.';
       else if(failure)status='Update could not be prepared. Try again.';
-      else if(manual)status=sw.controller?'You have the latest available version.':'Offline files are being prepared. Reopen Praxis when ready.';
+      else if(manual)status=sw.controller?'You have the latest available version.':'Offline files are being prepared. Reopen Stamilevo: Living when ready.';
     } catch (_) {if(manual)status='Could not check for updates. Try again when online.';}
     finally {if(!reg?.installing)checking=false;refresh();}
   }
@@ -354,7 +354,7 @@ const PraxisLegalPreview={"sha256":"bf99edec435a825f94bed960946d8d110ef38d9ac91d
     if(old)old.inert=true;
     overlay=el('div');overlay.className='praxis-update-overlay';
     overlay.setAttribute('role','status');overlay.setAttribute('aria-live','polite');
-    overlay.append(el('strong','Applying update…'),el('p','Keep Praxis open. Your saved records are untouched.'));
+    overlay.append(el('strong','Applying update…'),el('p','Keep Stamilevo: Living open. Your saved records are untouched.'));
     document.body.append(overlay);refresh();
   }
   function unlock(message) {
@@ -372,15 +372,15 @@ const PraxisLegalPreview={"sha256":"bf99edec435a825f94bed960946d8d110ef38d9ac91d
     if(readyReload){window.location.reload();return;}
     const worker=reg?.waiting;
     if(!worker){unlock('The update is no longer waiting. Check again.');return;}
-    if(typeof MessageChannel!=='function'){unlock('Close all Praxis windows, then reopen online to apply the update.');return;}
+    if(typeof MessageChannel!=='function'){unlock('Close all Stamilevo: Living windows, then reopen online to apply the update.');return;}
     const channel=new MessageChannel();
     const token=++activationToken;
     channel.port1.onmessage=e=>{
       if(token!==activationToken || e.data?.type!=='PRAXIS_UPDATE_RESULT')return;
-      if(e.data.result==='other-windows')unlock('Close other Praxis tabs or windows, then tap Update again.');
-      else if(e.data.result!=='activating')unlock('Could not activate the update. Try again or reopen Praxis.');
+      if(e.data.result==='other-windows')unlock('Close other Stamilevo: Living tabs or windows, then tap Update again.');
+      else if(e.data.result!=='activating')unlock('Could not activate the update. Try again or reopen Stamilevo: Living.');
     };
-    applyTimeout=setTimeout(()=>unlock('The update may need a restart. Close and reopen Praxis when your work is saved.'),15000);
+    applyTimeout=setTimeout(()=>unlock('The update may need a restart. Close and reopen Stamilevo: Living when your work is saved.'),15000);
     try{worker.postMessage({type:'PRAXIS_APPLY_UPDATE'},[channel.port2]);}
     catch(_){unlock('Could not activate the update. Try again.');}
   }

@@ -1983,3 +1983,22 @@ h1{background:linear-gradient(90deg,#2F6FE4,#7C5CE0);-webkit-background-clip:tex
   :root.praxis-home-installed #app.fit > .notes-card{min-height:0;padding-block:5px;margin-bottom:2px}
   :root.praxis-home-installed #app.fit > .wide-card .wide-ft{height:12px;min-height:12px}
 }
+
+/* Stamilevo family identity: preserve the existing emblem and dashboard spacing.
+   The old Lora subset covers only Praxis, so use the complete local system serif. */
+#app.fit .home-brand > div {min-width:0}
+#app.fit .home-wordmark {font:700 25px/1 Georgia,serif;letter-spacing:0;filter:none;-webkit-text-stroke:.42px #6b819e}
+#app.fit .stamilevo-wordmark-prefix {display:block;font:600 12px/1.1 Georgia,serif;color:#354f6c;-webkit-text-stroke:0}
+#app.fit .stamilevo-wordmark-subbrand {display:block}
+#app.fit .home-tagline {top:0;font-size:11px;line-height:1.15;font-weight:600;margin-top:3px}
+#app.fit.wide-view .home-wordmark {font-size:34px}
+#app.fit.wide-view .stamilevo-wordmark-prefix {font-size:15px}
+#app.fit.wide-view .home-tagline {font-size:13px}
+.praxis-legal-brand strong{font-size:21px;line-height:1.15}
+@media(max-width:360px){
+  #app.fit .home-wordmark{font-size:22px}
+  #app.fit .home-brand .home-tagline{font-size:10px}
+}
+@media(forced-colors:active){
+  #app.fit .home-wordmark,#app.fit .stamilevo-wordmark-prefix{color:CanvasText;-webkit-text-stroke:0}
+}

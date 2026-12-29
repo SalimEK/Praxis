@@ -25,7 +25,7 @@ with sync_playwright() as p:
     browser = p.webkit.launch()
     page = browser.new_page(**p.devices['iPhone 15 Pro Max'], service_workers='block')
     page.add_init_script("try { localStorage.setItem('praxis_tour_seen_v1','1') } catch (e) {}");goto_accepted(page, url, wait_until='load')
-    page.get_by_role('heading', name='Praxis').wait_for()
+    page.get_by_role('heading', name='Stamilevo: Living').wait_for()
     page.evaluate("""() => {
         const date = dk(today), next = addD(today,1);
         HS.habits = [

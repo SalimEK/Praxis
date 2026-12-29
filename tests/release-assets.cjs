@@ -20,7 +20,7 @@ assert.ok(html.includes("'sha256-" + hash + "'"), 'startup diagnostic matches CS
 const manifest = JSON.parse(read('manifest.webmanifest'));
 assert.equal(manifest.scope, './');
 assert.equal(manifest.start_url, './');
-assert.equal(manifest.name, 'Praxis');
+assert.equal(manifest.name, 'Stamilevo: Living');
 const font = './assets/praxis-wordmark.ttf';
 assert.ok(read('styles.css').includes(font), 'local wordmark is declared');
 assert.ok(worker.includes(font), 'local wordmark is cached for offline use');

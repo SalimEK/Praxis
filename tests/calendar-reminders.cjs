@@ -28,7 +28,7 @@ assert.equal(specs(habit({end:'2026-12-22'}))[0].until,'2026-12-22');
 let med={id:'med',name:'PRIVATE MEDICINE',calendarReminder:'At the time',calendarTimes:['','20:00'],medPlans:[{kind:'weekdays',days:[5],effective:'2026-12-22',start:'2026-12-22',end:'2027-02-01',dose:'PRIVATE DOSE',slots:[{when:'exact',time:'08:00'},{when:'evening',time:''}]}]};
 let meds=c.calMedicineSchedule(med);
 assert.equal(meds.length,2);assert.equal(meds[0].date,'2026-12-26');assert(meds[0].rule.includes('BYDAY=SA'));
-assert.equal(meds[1].time,'20:00');assert(!c.calFile(meds[0]).includes('PRIVATE'));assert(c.calFile(meds[0]).includes('SUMMARY:Praxis · Medicine reminder'));
+assert.equal(meds[1].time,'20:00');assert(!c.calFile(meds[0]).includes('PRIVATE'));assert(c.calFile(meds[0]).includes('SUMMARY:Stamilevo: Living · Medicine reminder'));
 assert.equal(c.calMedicineSchedule({...med,medPlans:[{...med.medPlans[0],kind:'monthly',days:[],monthDay:31,slots:[{when:'exact',time:'08:00'}]}]})[0].rule,'FREQ=MONTHLY;BYMONTHDAY=31');
 const ev={id:'existing',name:'Existing event',date:'2026-12-23',time:'09:00',eventOptions:{end:'10:00',location:'Beirut',repeat:'weekly',until:'2027-02-01',reminder:'1 hour before'}};
 let event=c.calEventSchedule(ev)[0],file=c.calFile(event);

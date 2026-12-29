@@ -21,7 +21,7 @@ assert.equal(c.medSlotsForDate(weeks,'2026-12-27').length,0);assert.equal(c.medS
 assert.equal(c.medSlotsForDate({...hours,effective:'2026-12-22'},'2026-12-21').length,0);
 assert.equal(c.medSlotsForDate({...hours,end:'2026-12-20'},'2026-12-21').length,0);
 let hourlyMed={name:'private',id:'hourly',medPlans:[hours],calendarReminder:'At the time',calendarTimes:[]};
-const spec=c.calMedicineSchedule(hourlyMed)[0];assert.equal(spec.rule,'FREQ=HOURLY;INTERVAL=5');assert(c.calFile(spec).includes('SUMMARY:Praxis · Medicine reminder'));assert(!c.calFile(spec).includes('private'));
+const spec=c.calMedicineSchedule(hourlyMed)[0];assert.equal(spec.rule,'FREQ=HOURLY;INTERVAL=5');assert(c.calFile(spec).includes('SUMMARY:Stamilevo: Living · Medicine reminder'));assert(!c.calFile(spec).includes('private'));
 let six=c.calMedicineSchedule({...hourlyMed,medPlans:[{...hours,every:6}]});assert.equal(six.length,4);assert(six.every(r=>r.rule==='FREQ=DAILY'));assert.equal(six.find(r=>r.time==='22:00').date,start);assert.equal(six.find(r=>r.time==='04:00').date,'2026-12-21');
 assert.equal(c.calMedicineSchedule({...hourlyMed,medPlans:[days]})[0].rule,'FREQ=DAILY;INTERVAL=3');
 assert.equal(c.calMedicineSchedule({...hourlyMed,medPlans:[weeks]})[0].rule,'FREQ=WEEKLY;INTERVAL=2');

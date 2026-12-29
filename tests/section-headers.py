@@ -12,7 +12,7 @@ with sync_playwright() as p:
  c=b.new_context(**{**p.devices['iPhone 15 Pro Max'],'viewport':{'width':430,'height':932},'device_scale_factor':2})
  page=c.new_page()
  page.add_init_script("try { localStorage.setItem('praxis_tour_seen_v1','1') } catch (e) {}");goto_accepted(page, url,wait_until='load')
- page.get_by_role('heading',name='Praxis',exact=True).wait_for()
+ page.get_by_role('heading',name='Stamilevo: Living',exact=True).wait_for()
  page.evaluate("()=>{demoMode=true;addSampleItems();demoMode=false;if(!hsave())throw Error(storageIssue);render()}")
  home=lambda:page.get_by_role('button',name='Home',exact=True)
  data=page.evaluate("()=>localStorage.getItem('daywell_v4')")
@@ -48,7 +48,7 @@ with sync_playwright() as p:
    assert progress.locator('.bar').count()==(0 if section=='Notes' else 1)
    assert page.evaluate('()=>document.documentElement.scrollWidth<=innerWidth')
    home().click()
-   page.get_by_role('heading',name='Praxis',exact=True).wait_for()
+   page.get_by_role('heading',name='Stamilevo: Living',exact=True).wait_for()
   assert page.evaluate("()=>localStorage.getItem('daywell_v4')")==data
  page.locator('.fit .hd[data-go="To-do"]').click()
  page.get_by_role('button',name='Toggle Send invoice',exact=True).click()
@@ -62,7 +62,7 @@ with sync_playwright() as p:
  icon=home().locator('svg').bounding_box()
  assert icon['width']==28 and icon['height']==28
  home().click()
- page.get_by_role('heading',name='Praxis',exact=True).wait_for()
+ page.get_by_role('heading',name='Stamilevo: Living',exact=True).wait_for()
  c.close()
  b.close()
 httpd.shutdown()

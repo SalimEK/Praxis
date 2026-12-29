@@ -1,6 +1,8 @@
-# Praxis
+# Stamilevo: Living
 
-Praxis is a personal local-first life-management PWA. It includes a dated dashboard, Habits, To-do, Events, Medicine, Shopping, Notes and Becoming, with seven growth pillars, reflection, goals and a progress dashboard. See the [source map and feature status](docs/PROJECT-STATUS.md).
+*Your life, in every tense.*
+
+Stamilevo: Living (formerly Praxis) is a personal local-first life-management PWA. It includes a dated dashboard, Habits, To-do, Events, Medicine, Shopping and Notes. Stamilevo: Becoming is an independent app. See the [source map and feature status](docs/PROJECT-STATUS.md).
 
 Open the [live app](https://salimek.github.io/Praxis/) in Safari and use Share → Add to Home Screen. App updates arrive over HTTPS. Build 95 adds an in-app update notice and a Check for updates control in Settings. For the first transition from an older build, close and reopen while online if needed. Never reinstall or clear website data to fix layout issues.
 
@@ -12,7 +14,7 @@ Records stay in browser storage on the origin that serves the app. There is no a
 
 Run `node --check app.js`, `node --check sw.js`, and `for f in tests/*.cjs; do node "$f"; done`. See the [regression checklist](docs/REGRESSION-CHECKLIST.md) for WebKit and native iPhone tests, fixture data, offline upgrades, and live deployment verification. The Pages workflow runs the repeatable Node tests and packages only the static runtime assets.
 
-The repository was renamed from Daywell to Praxis on 23 December 2026. The current Pages URL is /Praxis/. The original browser storage identifiers and JSON backup marker are retained for compatibility. Export and verify a personal backup before moving to another installed app or origin.
+The repository was renamed from Daywell to Praxis on 23 December 2026. The current Pages URL is /Praxis/. Build 111 adopts the Stamilevo: Living brand while retaining the repository URL, original browser storage identifiers, JSON backup marker, calendar links and legal acceptance for compatibility. The accepted legal documents retain the historical Praxis name and unchanged terms. Export and verify a personal backup before moving to another installed app or origin.
 
 The self-hosted Praxis wordmark font is a renamed subset of Lora, bundled under the [SIL Open Font License](assets/Lora-OFL.txt).
 

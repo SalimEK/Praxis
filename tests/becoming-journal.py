@@ -36,7 +36,7 @@ with tempfile.TemporaryDirectory() as td,sync_playwright() as p:
  def screenshot(name):
   path=os.getenv('PRAXIS_JOURNAL_PREVIEW')
   if path:page.screenshot(path=str(Path(path)/(name+'.png')),animations='disabled')
- page.goto(url);page.locator('#praxis-accept-terms').check();page.get_by_role('button',name='Accept and open Praxis').click();wait('window.__praxisStarted')
+ page.goto(url);page.locator('#praxis-accept-terms').check();page.get_by_role('button',name='Accept and open Stamilevo: Living').click();wait('window.__praxisStarted')
  wait("navigator.serviceWorker.getRegistration().then(r=>!!r?.active)");page.reload();wait('!!navigator.serviceWorker.controller && window.__praxisStarted')
  # Seed records as they exist in the older release.
  page.evaluate("""()=>{const s=freshStore();s.becoming=bDemoData(bNow());s.reviews={[dk(mw(pd(bNow())))]:{worked:'Legacy weekly reflection',blocked:'Busy week',change:'One quiet moment',focus:'Mind',action:'Read at night'}};s.becoming.records.development.push({id:'bd-classic-marcus-1',kind:'classic-day',bookId:'marcus',day:1,title:'Meditations · Day 1',date:bNow(),notes:'Existing book note',next:'Practice'});if(!writeState(s,false))throw Error('fixture save failed');render()}""")

@@ -18,7 +18,7 @@ with sync_playwright() as p:
         'viewport': {'width': 430, 'height': 932}})
     page = context.new_page()
     page.add_init_script("try { localStorage.setItem('praxis_tour_seen_v1','1') } catch (e) {}");goto_accepted(page, url, wait_until='load')
-    page.get_by_role('heading', name='Praxis', exact=True).wait_for()
+    page.get_by_role('heading', name='Stamilevo: Living', exact=True).wait_for()
     page.evaluate("""() => {
       HS.habits=['One','Two','Three','Four'].map((name,i)=>({...newDraft(),name,id:'layout-only-'+i,type:'daily'}));
       for(const kind of ['To-do','Events','Medicine','Groceries','Notes']){

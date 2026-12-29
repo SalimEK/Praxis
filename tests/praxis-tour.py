@@ -19,13 +19,13 @@ with sync_playwright() as p:
         assert q.locator('#app').evaluate('e=>e.inert && e.getAttribute("aria-hidden")==="true"')
         assert q.evaluate('!localStorage.getItem("praxis_tour_seen_v1")')
         old=q.evaluate("localStorage.getItem('daywell_v4')")
-        for i,title in enumerate(['Welcome to Praxis','Habits','To-do','Events','Medicine','Shopping','Notes','Becoming','Privacy & backups']):
+        for i,title in enumerate(['Welcome to Stamilevo: Living','Habits','To-do','Events','Medicine','Shopping','Notes','Becoming','Privacy & backups']):
             expect(dialog.get_by_role('heading',name=title,exact=True)).to_be_visible()
             box=dialog.bounding_box();assert box['x']>=0 and box['x']+box['width']<=width+1 and box['y']>=0 and box['y']+box['height']<=790+1
             assert q.evaluate("document.documentElement.scrollWidth<=innerWidth")
             if title=='Medicine' and width==430:q.screenshot(path='/tmp/praxis-tour-medicine.png')
             if title=='Habits':
-                dialog.get_by_role('button',name='‹ Back').click();expect(dialog.get_by_role('heading',name='Welcome to Praxis')).to_be_visible()
+                dialog.get_by_role('button',name='‹ Back').click();expect(dialog.get_by_role('heading',name='Welcome to Stamilevo: Living')).to_be_visible()
                 dialog.get_by_role('button',name='Next',exact=True).click()
             dialog.get_by_role('button',name='Get started' if i==8 else 'Next',exact=True).click()
         expect(dialog).to_have_count(0)
@@ -34,7 +34,7 @@ with sync_playwright() as p:
         if width==320:expect(q.get_by_role('button',name='Reveal personal details')).to_be_visible()
         q.reload();q.wait_for_function('window.__praxisStarted');expect(dialog).to_have_count(0)
         q.get_by_role('button',name='Settings',exact=True).click();q.get_by_role('button',name='App tour',exact=True).click()
-        expect(dialog.get_by_role('heading',name='Welcome to Praxis')).to_be_visible()
+        expect(dialog.get_by_role('heading',name='Welcome to Stamilevo: Living')).to_be_visible()
         dialog.get_by_role('button',name='Skip tour',exact=True).click();expect(dialog).to_have_count(0)
         expect(q.get_by_role('heading',name='Settings',exact=True)).to_be_visible()
         assert q.evaluate("localStorage.getItem('daywell_v4')")==old

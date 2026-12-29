@@ -28,10 +28,10 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler) as server, sync_
     app_loads=[]
     page.on('request',lambda request: app_loads.append(request.url) if 'app.js?' in request.url else None)
     page.goto(url,wait_until='domcontentloaded')
-    page.get_by_role('heading',name='Review the Praxis terms').wait_for()
+    page.get_by_role('heading',name='Review the Stamilevo: Living terms').wait_for()
     assert not app_loads
     if os.getenv('PRAXIS_LEGAL_PREVIEW'):page.screenshot(path=os.getenv('PRAXIS_LEGAL_PREVIEW')+'/Praxis-Legal-First-Use.png',animations='disabled')
-    button=page.get_by_role('button',name='Accept and open Praxis')
+    button=page.get_by_role('button',name='Accept and open Stamilevo: Living')
     assert button.is_disabled()
     assert page.get_by_role('button',name='Download existing data recovery copy').count()==0
     def reader():
@@ -50,7 +50,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler) as server, sync_
         dialog.get_by_role('button',name='Close PDF').click()
         assert dialog.count()==0 and page.url==before
     reader()
-    assert button.is_disabled() and page.get_by_role('heading',name='Review the Praxis terms').is_visible()
+    assert button.is_disabled() and page.get_by_role('heading',name='Review the Stamilevo: Living terms').is_visible()
     page.locator('#praxis-accept-terms').check()
     button.click()
     wait('window.__praxisStarted')
@@ -81,12 +81,12 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler) as server, sync_
     wait("localStorage.getItem('daywell_v4') !== null")
     context.set_offline(True)
     page.reload()
-    page.get_by_role('heading',name='Review the Praxis terms').wait_for()
-    assert page.get_by_role('button',name='Accept and open Praxis').is_disabled()
+    page.get_by_role('heading',name='Review the Stamilevo: Living terms').wait_for()
+    assert page.get_by_role('button',name='Accept and open Stamilevo: Living').is_disabled()
     assert page.get_by_role('button',name='Download existing data recovery copy').is_visible()
     reader()
     page.locator('#praxis-accept-terms').check()
-    page.get_by_role('button',name='Accept and open Praxis').click()
+    page.get_by_role('button',name='Accept and open Stamilevo: Living').click()
     wait('window.__praxisStarted')
     page.get_by_role('button',name='Settings',exact=True).first.click()
     page.get_by_role('button',name='Legal documents & acceptance history').click()

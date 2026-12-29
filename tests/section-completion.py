@@ -36,7 +36,7 @@ with sync_playwright() as p:
         if (!localStorage.getItem('daywell_v4')) localStorage.setItem('daywell_v4', JSON.stringify(data));
     })(''' + __import__('json').dumps(data) + ')')
     page.add_init_script("try { localStorage.setItem('praxis_tour_seen_v1','1') } catch (e) {}");goto_accepted(page, url, wait_until='load')
-    page.get_by_role('heading', name='Praxis').wait_for()
+    page.get_by_role('heading', name='Stamilevo: Living').wait_for()
 
     def go(section):
         page.locator(f'.hd[data-go="{section}"]').click()

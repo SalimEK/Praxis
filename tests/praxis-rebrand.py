@@ -57,14 +57,14 @@ with tempfile.TemporaryDirectory() as temp, sync_playwright() as play:
     page = context.new_page()
     page.add_init_script("try { localStorage.setItem('praxis_tour_seen_v1','1') } catch (e) {}");goto_accepted(page, url)
     page.wait_for_function('navigator.serviceWorker.controller && window.__praxisStarted')
-    page.get_by_role('heading', name='Praxis', exact=True).wait_for()
+    page.get_by_role('heading', name='Stamilevo: Living', exact=True).wait_for()
     assert page.url == url
     assert page.evaluate('(rows) => rows.every(([k,v]) => localStorage.getItem(k) === v)',before)
     assert page.locator('.home-tagline').inner_text() == 'Your life, in every tense.'
     assert page.get_by_role('button', name='Toggle QA existing habit 0').is_visible()
     assert page.locator('#l-Medicine').count() == 0
     manifest = page.evaluate("fetch('./manifest.webmanifest').then(r=>r.json())")
-    assert (manifest['name'],manifest['start_url'],manifest['scope']) == ('Praxis','./','./')
+    assert (manifest['name'],manifest['start_url'],manifest['scope']) == ('Stamilevo: Living','./','./')
     # Emulate standalone safe areas in a 430 × 932 viewport.
     page.add_style_tag(content=':root{padding-top:87px;padding-bottom:34px}')
     assert page.locator('.notes-card').bounding_box()['y'] + page.locator('.notes-card').bounding_box()['height'] <= 898
@@ -72,7 +72,7 @@ with tempfile.TemporaryDirectory() as temp, sync_playwright() as play:
     server.shutdown()
     server.server_close()
     page.reload(wait_until='domcontentloaded')
-    page.get_by_role('heading', name='Praxis', exact=True).wait_for()
+    page.get_by_role('heading', name='Stamilevo: Living', exact=True).wait_for()
     assert page.evaluate("""document.fonts.load('590 30px "Praxis Wordmark"', 'Praxis').then(f=>f.length===1&&f[0].status==='loaded')""")
     assert page.evaluate('(rows) => rows.every(([k,v]) => localStorage.getItem(k) === v)',before)
     browser.close()

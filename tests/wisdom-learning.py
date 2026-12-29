@@ -31,7 +31,7 @@ with tempfile.TemporaryDirectory() as td, sync_playwright() as p:
  def act(action,attrs=''):click('[data-baction="'+action+'"]'+attrs)
  def fill(id,value):page.locator('#'+id).fill(str(value))
  def rec():return page.evaluate('HS.becoming.records.development')
- page.goto(url);page.locator('#praxis-accept-terms').check();page.get_by_role('button',name='Accept and open Praxis').click();wait('window.__praxisStarted')
+ page.goto(url);page.locator('#praxis-accept-terms').check();page.get_by_role('button',name='Accept and open Stamilevo: Living').click();wait('window.__praxisStarted')
  wait("navigator.serviceWorker.getRegistration().then(r=>!!r?.active)")
  page.reload();wait('!!navigator.serviceWorker.controller && window.__praxisStarted')
  page.evaluate("()=>{const s=freshStore();s.becoming=bDemoData(bNow());s.becoming.records.development.push({id:'legacy-book',kind:'book',title:'Legacy bound book',date:bNow(),status:'Reading',author:'Author',totalPages:200,startPage:30,notes:'Keep me'});if(!writeState(s,false))throw Error('fixture save failed');render()}")
