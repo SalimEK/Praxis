@@ -4,7 +4,7 @@
 // A complete, coherent release waits until all old windows close OR a user
 // explicitly requests activation from the only open Stamilevo: Living window.
 // Match these versioned asset URLs to index.html.
-const RELEASE = '112';
+const RELEASE = '113';
 const scope = new URL(self.registration.scope);
 const asset = path => new URL(path, scope).href;
 // Keep the original cache prefix so this release can retire the previous cache.
@@ -18,7 +18,7 @@ const LEGAL = asset('./legal.js?v=112');
 const TEXTS = asset('./legal-texts.js?v=112');
 const LEGAL_PDF = asset('./assets/Stamilevo-Living-Legal-Package.pdf');
 const CLASSICS=asset('./assets/praxis-classics.js?v=100');
-const ASSETS = new Set([CLASSICS, CSS, APP, LEGAL, TEXTS, LEGAL_PDF, asset('./manifest.webmanifest'), asset('./assets/praxis-wordmark.ttf'),
+const ASSETS = new Set([CLASSICS, CSS, APP, LEGAL, TEXTS, LEGAL_PDF, asset('./manifest.webmanifest?v=113'), asset('./assets/praxis-wordmark.ttf'),
   asset('./assets/stamilevo-living-circle-mark.svg'), asset('./assets/stamilevo-living-circle-icon-180.png'), asset('./assets/stamilevo-living-circle-icon-192.png'), asset('./assets/stamilevo-living-circle-icon-512.png')]);
 
 self.addEventListener('install', event => {
@@ -28,7 +28,7 @@ self.addEventListener('install', event => {
       await cache.addAll([HOME, INDEX, ...ASSETS].map(url => new Request(url, { cache: 'reload' })));
       for (const url of [HOME, INDEX]) {
         const html = await (await cache.match(url)).text();
-        if (!html.includes('./assets/praxis-classics.js?v=100') || !html.includes('./styles.css?v=112') || !html.includes('./app.js?v=112') || !html.includes('./legal.js?v=112') || !html.includes('./legal-texts.js?v=112') || !html.includes('name="praxis-build" content="'+RELEASE+'"')) {
+        if (!html.includes('./manifest.webmanifest?v=113') || !html.includes('./assets/praxis-classics.js?v=100') || !html.includes('./styles.css?v=112') || !html.includes('./app.js?v=112') || !html.includes('./legal.js?v=112') || !html.includes('./legal-texts.js?v=112') || !html.includes('name="praxis-build" content="'+RELEASE+'"')) {
           throw new Error('Stamilevo: Living release has not finished propagating.');
         }
       }
