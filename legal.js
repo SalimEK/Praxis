@@ -29,7 +29,19 @@ const PraxisLegalPreview={"sha256":"56f9e1c80a3c1b63a9eff0c118ba991e18720d8631f6
     setTimeout(() => URL.revokeObjectURL(url), 30000);
   }
   if ('serviceWorker' in navigator) {
-    const register = () => navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg => window.PraxisUpdates?.connect(reg)).catch(() => window.PraxisUpdates?.registrationFailed());
+    // A cache-busted worker registration must survive reopening the app.
+    // Keep a registered script with the correct path, including any release query.
+    const register = async () => {
+      try {
+        const sw=navigator.serviceWorker, scopeURL=new URL('./',location.href), scriptURL=new URL('./sw.js',scopeURL);
+        let reg=await sw.getRegistration('./');
+        const worker=reg?.installing||reg?.waiting||reg?.active;
+        const registered=worker?.scriptURL && new URL(worker.scriptURL);
+        if(!reg || !worker || reg.scope!==scopeURL.href || (registered && (registered.origin!==scriptURL.origin||registered.pathname!==scriptURL.pathname)))
+          reg=await sw.register('./sw.js',{scope:'./',updateViaCache:'none'});
+        window.PraxisUpdates?.connect(reg);
+      } catch (_) {window.PraxisUpdates?.registrationFailed();}
+    };
     if (document.readyState === 'complete') register();
     else window.addEventListener('load',register,{once:true});
   }
@@ -254,7 +266,7 @@ const PraxisLegalPreview={"sha256":"56f9e1c80a3c1b63a9eff0c118ba991e18720d8631f6
   const sw = navigator.serviceWorker;
   const build = document.querySelector('meta[name="praxis-build"]')?.content || '98';
   let reg = null, watched = null, checking = false, failure = false, readyReload = false;
-  let applying = false, applyTimeout = null, overlay = null, lastCheck = 0;
+  let applying = false, applyTimeout = null, overlay = null, lastCheck = 0, reloadIssued=false;
   let status = '', hadController = Boolean(sw?.controller), activationToken = 0;
   const el = (tag, text) => {
     const node = document.createElement(tag);
@@ -262,7 +274,7 @@ const PraxisLegalPreview={"sha256":"56f9e1c80a3c1b63a9eff0c118ba991e18720d8631f6
     return node;
   };
   const safe = () => typeof praxisUpdateBlockReason === 'function' ? praxisUpdateBlockReason() : 'Wait for Stamilevo: Living to finish starting.';
-  const ready = () => !!(sw?.controller && reg?.waiting) || readyReload;
+  const ready = () => !!(reg?.active && reg?.waiting) || readyReload;
   const label = () => readyReload ? 'Restart to finish update' : 'Update now';
   function syncPanel(panel) {
     if(!panel) return;
@@ -310,7 +322,7 @@ const PraxisLegalPreview={"sha256":"56f9e1c80a3c1b63a9eff0c118ba991e18720d8631f6
     if(!worker || watched===worker)return;
     watched=worker;
     const changed = () => {
-      if(worker.state==='installed' && sw?.controller){failure=false;status='A new version is ready.';}
+      if(worker.state==='installed' && reg?.active){failure=false;status='A new version is ready.';}
       if(worker.state==='redundant' && !reg?.waiting && !applying){failure=true;if(checking||status)status='Update could not be prepared. Try again.';}
       if(worker.state==='installed'||worker.state==='redundant'||worker.state==='activated')checking=false;
       refresh();
@@ -325,9 +337,32 @@ const PraxisLegalPreview={"sha256":"56f9e1c80a3c1b63a9eff0c118ba991e18720d8631f6
       });
     }
     observeWorker(reg.installing);
-    if(reg.waiting&&sw?.controller){status='A new version is ready.';checking=false;}
+    if(reg.waiting&&reg.active){status='A new version is ready.';checking=false;}
     refresh();
     autoCheck();
+  }
+  const validRelease=value=>Number.isSafeInteger(Number(value))&&Number(value)>0&&/^\d+$/.test(String(value));
+  async function publishedRelease() {
+    // Never use the cached app shell to decide whether the installed release is current.
+    const controller=typeof AbortController==='function'?new AbortController():null;
+    const timeout=controller?setTimeout(()=>controller.abort(),8000):null;
+    try {
+      const response=await fetch('./version.json?check='+Date.now()+'-'+Math.random().toString(36).slice(2),{cache:'no-store',credentials:'same-origin',...(controller?{signal:controller.signal}:{})});
+      if(!response.ok)return null;
+      const data=await response.json();
+      return validRelease(data.build)?Number(data.build):null;
+    } catch(_) {return null;}
+    finally {if(timeout!==null)clearTimeout(timeout);}
+  }
+  function workerRelease(worker) {
+    if(!worker||typeof MessageChannel!=='function')return Promise.resolve(null);
+    return new Promise(resolve=>{
+      const channel=new MessageChannel();let ended=false,timeout;
+      const finish=value=>{if(ended)return;ended=true;clearTimeout(timeout);channel.port1.close?.();resolve(value);};
+      timeout=setTimeout(()=>finish(null),1500);
+      channel.port1.onmessage=e=>finish(e.data?.type==='PRAXIS_RELEASE'&&validRelease(e.data.release)?Number(e.data.release):null);
+      try{worker.postMessage({type:'PRAXIS_GET_RELEASE'},[channel.port2]);}catch(_){finish(null);}
+    });
   }
   async function check(manual=false) {
     if(checking||applying)return;
@@ -340,11 +375,40 @@ const PraxisLegalPreview={"sha256":"56f9e1c80a3c1b63a9eff0c118ba991e18720d8631f6
     try {
       if(!reg){const found=await sw.getRegistration('./');if(found)connect(found);}
       if(!reg)throw Error('Application registration not ready');
-      await reg.update();
+      const published=await publishedRelease();
+      // The ordinary update check retains the safe waiting/activation flow.
+      let updateFailed=false;
+      try {await reg.update();}catch(_){updateFailed=true;}
       if(reg.installing){observeWorker(reg.installing);status='Preparing the new version…';return;}
-      if(reg.waiting&&sw.controller)status='A new version is ready.';
-      else if(failure)status='Update could not be prepared. Try again.';
-      else if(manual)status=sw.controller?'You have the latest available version.':'Offline files are being prepared. Reopen Stamilevo: Living when ready.';
+      if(reg.waiting&&reg.active){status='A new version is ready.';return;}
+      // Another window may already have activated the new worker while this page still
+      // displays its old bundle. Offer a guarded restart when it contains the latest
+      // published release (or a newer verified release while network metadata is unavailable).
+      const activeRelease=await workerRelease(reg.active||sw.controller);
+      if(activeRelease!==null&&activeRelease>Number(build)&&(published===null||activeRelease>=published)){
+        readyReload=true;status='The new release is ready. Restart when your work is saved.';return;
+      }
+      if(published!==null&&published>Number(build)){
+        // A fresh URL avoids a stale cached service-worker script. It uses the same app
+        // scope and never touches records, backups, legal receipts, or another app.
+        const script=new URL('./sw.js',location.href);script.searchParams.set('release',String(published));script.searchParams.set('check',String(Date.now()));
+        try {
+          const next=await sw.register(script.href,{scope:'./',updateViaCache:'none'});
+          connect(next);
+        } catch(_) { /* Release is known, but could not be prepared yet. */ }
+        if(reg.installing){observeWorker(reg.installing);status='Preparing the new version…';return;}
+        if(reg.waiting&&reg.active){status='A new version is ready.';return;}
+        const prepared=await workerRelease(reg.active||sw.controller);
+        if(prepared!==null&&prepared>Number(build)){
+          readyReload=true;status='The new release is ready. Restart when your work is saved.';return;
+        }
+        status='Build '+published+' is available but not ready on this device. Keep your records. Close all Stamilevo: Living windows, then reopen online or check again.';
+        return;
+      }
+      if(updateFailed||failure){status='Update could not be prepared. Try again.';}
+      else if(published===null){if(manual)status='Could not verify the published version. Try again when online.';}
+      else if(published<Number(build)){if(manual)status='Published version information is still catching up. Check again online.';}
+      else if(manual)status=sw.controller?'You have the latest available version (Build '+published+' verified online).':'Offline files are being prepared. Reopen Stamilevo: Living when ready.';
     } catch (_) {if(manual)status='Could not check for updates. Try again when online.';}
     finally {if(!reg?.installing)checking=false;refresh();}
   }
@@ -365,17 +429,24 @@ const PraxisLegalPreview={"sha256":"56f9e1c80a3c1b63a9eff0c118ba991e18720d8631f6
     const old=document.getElementById('app');if(old)old.inert=false;
     status=message;refresh();
   }
+  function reloadOnce() {
+    if(reloadIssued)return;
+    reloadIssued=true;clearTimeout(applyTimeout);window.location.reload();
+  }
   function apply() {
     if(applying||!ready())return;
     const blocked=safe();
     if(blocked){status=blocked;refresh();return;}
     lock();
-    if(readyReload){window.location.reload();return;}
+    if(readyReload){reloadOnce();return;}
     const worker=reg?.waiting;
     if(!worker){unlock('The update is no longer waiting. Check again.');return;}
     if(typeof MessageChannel!=='function'){unlock('Close all Stamilevo: Living windows, then reopen online to apply the update.');return;}
     const channel=new MessageChannel();
     const token=++activationToken;
+    // Some iOS clients do not emit controllerchange until the next navigation.
+    // Activation of the explicitly selected waiting worker also permits a single reload.
+    worker.addEventListener('statechange',()=>{if(token===activationToken&&applying&&worker.state==='activated')reloadOnce();});
     channel.port1.onmessage=e=>{
       if(token!==activationToken || e.data?.type!=='PRAXIS_UPDATE_RESULT')return;
       if(e.data.result==='other-windows')unlock('Close other Stamilevo: Living tabs or windows, then tap Update again.');
@@ -388,7 +459,7 @@ const PraxisLegalPreview={"sha256":"56f9e1c80a3c1b63a9eff0c118ba991e18720d8631f6
   sw?.addEventListener('controllerchange',()=>{
     const before=hadController;
     hadController=!!sw.controller;
-    if(applying){clearTimeout(applyTimeout);window.location.reload();return;}
+    if(applying){reloadOnce();return;}
     if(before && hadController){readyReload=true;status='The new release is ready. Restart when your work is saved.';}
     refresh();
   });

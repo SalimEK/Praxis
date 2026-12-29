@@ -4,7 +4,7 @@
 // A complete, coherent release waits until all old windows close OR a user
 // explicitly requests activation from the only open Stamilevo: Living window.
 // Match these versioned asset URLs to index.html.
-const RELEASE = '115';
+const RELEASE = '116';
 const scope = new URL(self.registration.scope);
 const asset = path => new URL(path, scope).href;
 // Keep the original cache prefix so this release can retire the previous cache.
@@ -12,13 +12,13 @@ const PREFIX = 'daywell-shell:' + scope.href + ':';
 const CACHE = PREFIX + RELEASE;
 const HOME = asset('./');
 const INDEX = asset('./index.html');
-const CSS = asset('./styles.css?v=115');
-const APP = asset('./app.js?v=115');
-const LEGAL = asset('./legal.js?v=115');
+const CSS = asset('./styles.css?v=116');
+const APP = asset('./app.js?v=116');
+const LEGAL = asset('./legal.js?v=116');
 const TEXTS = asset('./legal-texts.js?v=112');
 const LEGAL_PDF = asset('./assets/Stamilevo-Living-Legal-Package.pdf');
 const CLASSICS=asset('./assets/praxis-classics.js?v=100');
-const ASSETS = new Set([CLASSICS, CSS, APP, LEGAL, TEXTS, LEGAL_PDF, asset('./manifest.webmanifest?v=115'), asset('./assets/praxis-wordmark.ttf'),
+const ASSETS = new Set([CLASSICS, CSS, APP, LEGAL, TEXTS, LEGAL_PDF, asset('./manifest.webmanifest?v=116'), asset('./assets/praxis-wordmark.ttf'),
   asset('./assets/stamilevo-living-wordmark.svg'), asset('./assets/stamilevo-living-circle-mark.svg'), asset('./assets/stamilevo-living-circle-icon-180.png'), asset('./assets/stamilevo-living-circle-icon-192.png'), asset('./assets/stamilevo-living-circle-icon-512.png')]);
 
 self.addEventListener('install', event => {
@@ -28,7 +28,7 @@ self.addEventListener('install', event => {
       await cache.addAll([HOME, INDEX, ...ASSETS].map(url => new Request(url, { cache: 'reload' })));
       for (const url of [HOME, INDEX]) {
         const html = await (await cache.match(url)).text();
-        if (!html.includes('./manifest.webmanifest?v=115') || !html.includes('./assets/praxis-classics.js?v=100') || !html.includes('./styles.css?v=115') || !html.includes('./app.js?v=115') || !html.includes('./legal.js?v=115') || !html.includes('./legal-texts.js?v=112') || !html.includes('name="praxis-build" content="'+RELEASE+'"')) {
+        if (!html.includes('./manifest.webmanifest?v=116') || !html.includes('./assets/praxis-classics.js?v=100') || !html.includes('./styles.css?v=116') || !html.includes('./app.js?v=116') || !html.includes('./legal.js?v=116') || !html.includes('./legal-texts.js?v=112') || !html.includes('name="praxis-build" content="'+RELEASE+'"')) {
           throw new Error('Stamilevo: Living release has not finished propagating.');
         }
       }
@@ -54,6 +54,11 @@ function praxisWindow(client) {
   } catch (_) { return false; }
 }
 self.addEventListener('message', event => {
+  if (event.data?.type === 'PRAXIS_GET_RELEASE') {
+    if(event.source?.type==='window'&&praxisWindow(event.source))
+      event.ports?.[0]?.postMessage({type:'PRAXIS_RELEASE', release:RELEASE});
+    return;
+  }
   if (event.data?.type !== 'PRAXIS_APPLY_UPDATE') return;
   event.waitUntil((async () => {
     const from = event.source;

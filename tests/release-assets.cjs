@@ -8,6 +8,9 @@ const html = read('index.html');
 const worker = read('sw.js');
 const build = html.match(/name="praxis-build" content="(\d+)"/)?.[1];
 assert.ok(build && worker.includes("const RELEASE = '" + build + "'"), 'build identifier matches offline release');
+assert.equal(JSON.parse(read('version.json')).build,Number(build));
+assert.ok(read('.github/workflows/pages.yml').includes('version.json ../site/'));
+assert.ok(!worker.includes('./version.json'), 'release metadata remains network-only');
 for (const name of ['app.js', 'styles.css', 'legal.js', 'legal-texts.js']) {
   const tag = html.match(new RegExp('(\\./' + name.replace('.', '\\.') + '\\?v=\\d+)'))?.[1];
   assert.ok(tag, name + ' is versioned in the app shell');

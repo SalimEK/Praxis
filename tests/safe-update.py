@@ -1,5 +1,5 @@
 """Exercise the real service-worker waiting/activation flow on a disposable local origin."""
-import functools,http.server,os,pathlib,re,shutil,tempfile,threading,time
+import functools,http.server,json,os,pathlib,re,shutil,tempfile,threading,time
 from playwright.sync_api import sync_playwright, Error
 root=pathlib.Path(__file__).resolve().parents[1]
 with tempfile.TemporaryDirectory() as temp, sync_playwright() as p:
@@ -9,6 +9,7 @@ with tempfile.TemporaryDirectory() as temp, sync_playwright() as p:
  shutil.copytree(root/'assets',site/'assets')
  def release(v):
   (site/'sw.js').write_text(re.sub(r"const RELEASE = '[^']+';",f"const RELEASE = '{v}';",(root/'sw.js').read_text()))
+  (site/'version.json').write_text(json.dumps({'build':v}))
   (site/'index.html').write_text(re.sub(r'name="praxis-build" content="[^"]+"',f'name="praxis-build" content="{v}"',(root/'index.html').read_text()))
  release(95)
  handler=functools.partial(http.server.SimpleHTTPRequestHandler,directory=site)
